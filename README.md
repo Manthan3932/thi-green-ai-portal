@@ -2,9 +2,33 @@
 
 Prototype for UXDM_VCUX, Module 3. An AI wrote the code from the prompts below.
 
+**Live website:** https://manthan3932.github.io/thi-green-ai-portal/
+
 - Design: open `index.html`
 - First design: open `design_v1.html`
 - Wireframe: open `wireframe.html`
+
+## Screenshots
+
+**Home: how it works in 3 steps**
+
+![Home: how it works in 3 steps](screenshots/1_home.png)
+
+**Check: 2 sliders, every lit window is 5 Wh**
+
+![Check: 2 sliders, every lit window is 5 Wh](screenshots/2_check.png)
+
+**Result: energy, CO₂, cost, one tip and “What if”**
+
+![Result: energy, CO₂, cost, one tip and “What if”](screenshots/3_result.png)
+
+**Missions: every finished mission plants a tree**
+
+![Missions: every finished mission plants a tree](screenshots/4_missions.png)
+
+**Learn: quiz, sources and tips**
+
+![Learn: quiz, sources and tips](screenshots/5_learn.png)
 
 ## Iterations
 

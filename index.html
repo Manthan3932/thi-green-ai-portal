@@ -198,8 +198,8 @@ function draw() {
     : base.i >= base.t ? "Images are your biggest part. Make a sketch first and generate only the final one."
     : base.i > 0 && base.t < 3 * base.i ? "Text and images both count. Put small questions into one prompt."
     : "Text is your biggest part. Put 3 small questions into one prompt.";
-  const cent = total * EURO * 100, year = total * 52 * many, f = x => Math.round(x).toLocaleString("en");
-  $("co").textContent = Math.round(total * CO2_G) + " g"; $("eu").textContent = cent > 0 && cent < 1 ? "under 1 cent" : Math.round(cent) + (Math.round(cent) === 1 ? " cent" : " cents");
+  const cent = sum * EURO * 100, year = total * 52 * many, f = x => Math.round(x).toLocaleString("en");
+  $("co").textContent = Math.round(sum * CO2_G) + " g"; $("eu").textContent = cent > 0 && cent < 1 ? "under 1 cent" : Math.round(cent) + (Math.round(cent) === 1 ? " cent" : " cents");
   $("yk").textContent = f(year / 1000) + " kWh"; $("yc").textContent = f(year * CO2_G / 1000) + " kg"; $("ye").textContent = f(year * EURO) + " €";
   document.querySelectorAll("#many button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === many));
   $("save").textContent = a || b ? `${Math.round(sum)} Wh becomes ${Math.round(total)} Wh. Look at the windows.` : "Switch something on and look at the windows.";
