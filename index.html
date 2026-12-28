@@ -2,328 +2,454 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THI Green AI Portal</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="description" content="Student concept: see the energy, CO2 and cost of your AI use on a small 3D campus.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#003A70;--night:#002B55;--wall:#0F5596;--wall2:#0A4680;--off:#073A6B;--text-w:#FFC72C;--img-w:#FF8A5B;--tree:#35A862;--ground:#0E4D3A;--ink:#12263A;--soft:#4E6072;--line:#D3DCE5;--bg:#F2F2F2;--good:#17693A;--good-bg:#DDF1E4;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,Roboto,"Segoe UI",Arial,sans-serif}
-h1,h2,h3,.num{font-family:Inter,"Segoe UI",sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(30px,3.6vw,46px);font-weight:700;color:var(--blue);text-wrap:balance}h1:focus{outline:0}
-h2{font-size:22px;font-weight:600;margin:30px 0 10px}h3{font-size:18px;font-weight:600}
-p{margin:10px 0}.soft{color:var(--soft);font-size:14px}
-button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--img-w);outline-offset:3px}
-.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
-/* campus picture */
-.campus{position:sticky;top:0;height:100vh;background:var(--night);color:#fff;overflow:hidden}
-.campus svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cap{position:absolute;z-index:1;top:0;left:0;right:0;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.cap b{font:700 18px Inter,sans-serif;display:block}.cap small{font-size:13px;color:#C9DBEC}
-.live{text-align:right}.live .num{font-size:44px;font-weight:700;white-space:nowrap}.live .num small{font-size:20px;color:#fff}
-.key{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:14px 28px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#fff}
-.key i{display:inline-block;width:11px;height:13px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.w{fill:var(--off);transition:fill .45s}.w.t{fill:var(--text-w)}.w.i{fill:var(--img-w)}
-.tree{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.tree.on{transform:scale(1)}
-.spot{fill:none;stroke:#7FB79C;stroke-width:2;stroke-dasharray:5 5;transition:opacity .3s}.spot.off{opacity:0}
-/* panel */
-.panel{padding:28px clamp(20px,4vw,60px) 56px;max-width:720px;width:100%}
-nav{display:flex;gap:4px;margin:0 0 38px -12px}
-nav a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:22px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{background:var(--bg)}nav a[aria-current]{background:var(--blue);color:#fff}
-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-section{display:none}section.on{display:block;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.btn{min-height:52px;padding:0 26px;border:2px solid var(--blue);border-radius:26px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-.btn:hover{background:#00508F;border-color:#00508F}.btn.sec{background:#fff;color:var(--blue)}.btn.sec:hover{background:var(--bg)}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.how{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
-.how li{border-bottom:1px solid var(--line)}
-.how button{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer}
-.how button:hover h3{text-decoration:underline}.how svg{width:44px;height:44px}.how p{margin:2px 0 0;color:var(--soft);font-size:15px}.how span{color:var(--blue);font-weight:700}
+:root{--ink:#06284B;--soft:#23425F;--card:#ffffffd9;--solid:#fff;--line:#06284B1f;--sky1:#BFE0FB;--sky2:#F4FAFF;--brand:#0060B0;--on:#fff;--text:#8F6200;--img:#B9471A;--api:#0A7C8A;--good:#157347;--goodbg:#DDF4E6;--track:#06284B1f;--shadow:0 18px 50px #06284b2b}
+body.night{--ink:#F2F8FF;--soft:#B3CAE2;--card:#0a2544d9;--solid:#0E2D50;--line:#ffffff24;--sky1:#04152B;--sky2:#0F4478;--brand:#5DB6FF;--on:#04203D;--text:#FFC93C;--img:#FF9468;--api:#4FD8E6;--good:#7FE0A7;--goodbg:#12452F;--track:#ffffff2b;--shadow:0 18px 50px #00000066}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--sky1)}
+body{margin:0;min-height:100vh;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);transition:color .6s}
+.bg{position:fixed;inset:0;background:linear-gradient(#BFE0FB,#F4FAFF 85%)}.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#04152B,#0F4478);opacity:0;transition:opacity 1.2s}.night .bg::after{opacity:1}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#stage:active{cursor:grabbing}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}h1:focus{outline:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+a{color:var(--brand)}
+
+.bar{position:fixed;z-index:5;top:18px;left:22px;right:22px;display:flex;align-items:center;gap:10px;pointer-events:none}.bar>*{pointer-events:auto}
+.logo{margin-right:auto;font:700 17px/1.2 Sora,sans-serif}.logo small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+.chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none;backdrop-filter:blur(14px)}
+.chip svg{width:19px;height:19px}
+
+.dock{position:fixed;z-index:6;left:50%;bottom:18px;translate:-50% 0;display:flex;padding:0 10px;height:68px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.dock a{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft);font-size:13px;font-weight:600;text-decoration:none;border-radius:18px}
+.dock svg{width:24px;height:24px;transition:transform .45s cubic-bezier(.3,1.6,.5,1),color .3s}.dock a:hover{color:var(--ink)}.dock a:hover svg{transform:translateY(-3px)}
+.dock a[aria-current]{color:var(--ink)}.dock a[aria-current] svg{transform:translateY(-15px) scale(1.12);color:var(--on)}
+.blob{position:absolute;left:10px;top:-16px;width:56px;height:56px;margin-left:14px;border-radius:50%;background:var(--brand);box-shadow:0 10px 24px #0060b066;transform:translateX(calc(var(--n)*84px));transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+svg.i,.dock svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.view{position:relative;z-index:2;display:none;min-height:100vh;padding:92px 24px 112px;pointer-events:none}.view>*{pointer-events:auto}.view.on{display:flex;flex-direction:column;align-items:center;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;translate:0 26px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--brand);color:var(--on);font-weight:700;font-size:17px;text-decoration:none;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0060b055}.btn:active{transform:none}
+.btn.sec{background:none;border:2px solid var(--brand);color:var(--brand);min-height:48px;font-size:16px;padding:0 20px}
+.soft{color:var(--soft)}
+
+/* home */
+#s-home{text-align:center}#s-home h1{font-size:clamp(38px,min(6vw,8.5vh),76px);font-weight:800}#s-home>p{margin:12px 0 0;font-size:20px;color:var(--soft)}#s-home .btn{margin-top:auto}
+.pin{position:fixed;z-index:3;left:0;top:0;height:46px;padding:0 16px 0 6px;display:none;align-items:center;gap:9px;border:0;border-radius:23px;background:var(--solid);color:var(--ink);font-weight:700;box-shadow:var(--shadow);will-change:transform}
+.pin i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff}.pin i svg{width:19px;height:19px}.pin::after{content:"";position:absolute;left:19px;top:100%;width:2px;height:22px;background:var(--solid)}
+.home .pin{display:flex}.pin:hover{filter:brightness(1.06)}
+#pop{position:fixed;z-index:7;right:3vw;top:46%;width:min(400px,calc(100% - 32px));display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-align:left;animation:in .4s}#pop .big{font-size:36px;font-weight:800;color:var(--ink);white-space:nowrap}#pop button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px}#pop h3{font-size:17px;padding-right:30px}#pop>div:last-of-type{padding-right:16px}
+
 /* check */
-.pre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
-.pre button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:#fff;font-weight:600;cursor:pointer}.pre button:hover{border-color:var(--blue)}.pre button[aria-pressed=true]{border-color:var(--blue);background:#E4EEF7;color:var(--blue)}
-label.sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:24px}label.sl output{font:700 30px Inter,sans-serif;color:var(--blue)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat #DDE4EB}
-input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#DDE4EB}input[type=range]::-moz-range-progress{height:12px;border-radius:6px;background:var(--c)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 5px #0006}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+.meter{align-self:flex-start;margin:14px 0 0 min(4vw,60px)}.meter .big{font-size:clamp(52px,7vw,84px);font-weight:800;font-variant-numeric:tabular-nums}.meter .big small{font-size:.42em;margin-left:.2em}.meter p{font-weight:600;color:var(--soft)}
+h1.sm{font-size:22px;font-weight:700}
+.low{margin-top:auto;width:min(1040px,100%)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.seg button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:.2s}.seg button:hover{border-color:var(--brand)}.seg button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.dials{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;margin-top:12px;align-items:stretch}
+.dial{padding:14px 18px}.dial>div{display:flex;align-items:center;gap:8px}.dial label{font-weight:600;line-height:1.25;margin-right:auto}.dial label small{display:block;font-weight:500;color:var(--soft)}
+.dial output{font:800 30px Sora,sans-serif;min-width:62px;text-align:center;color:var(--c);font-variant-numeric:tabular-nums}.dial button{width:44px;height:44px;border-radius:50%;border:0;background:var(--c);color:var(--solid);font-size:25px;line-height:1;transition:transform .2s}.dial button:active{transform:scale(.86)}
+input[type=range]{appearance:none;width:100%;height:34px;margin:4px 0 0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) 0)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) 0)}input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#fff;border:6px solid var(--c);box-shadow:0 3px 8px #0003}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.dials .btn{border-radius:26px;min-height:100%}
+
 /* result */
-.big{font-size:clamp(64px,8vw,96px);font-weight:700;color:var(--blue)}.big small{font-size:.4em}
-.phones{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 6px}.phones i{width:17px;height:29px;border:2px solid var(--blue);border-radius:4px;background:linear-gradient(to top,var(--tree) var(--f),#fff var(--f))}
-.split{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:20px;background:var(--bg)}.split div{transition:width .4s;overflow:hidden;white-space:nowrap}.split #tb{background:var(--text-w)}.split #ib{background:var(--img-w)}
-.legend{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-top:6px}
-.tip{background:var(--good-bg);color:#0D4726;padding:18px 20px;border-radius:12px;margin-top:22px}.tip h3{color:var(--good)}.tip p{margin:4px 0 0}
-.sw{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
-.sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:15px;background:#8797A6;position:relative;cursor:pointer;margin:0;transition:background .2s}.sw input::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .2s}.sw input:checked{background:var(--good)}.sw input:checked::after{left:25px}
-.save{font:600 20px/1.3 Inter,sans-serif;color:var(--good);min-height:27px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 6px}.facts div{font-size:15px;color:var(--soft)}.facts b{display:block;font:700 30px/1.1 Inter,sans-serif;color:var(--blue);white-space:nowrap}
+.sides{width:100%;max-width:1500px;flex:1;display:grid;grid-template-columns:330px 1fr 330px;gap:20px;align-items:center;pointer-events:none}.col{display:grid;gap:14px;pointer-events:auto}.col.r{grid-column:3}
+.ring{--s:104px;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--text) var(--a),var(--img) 0 var(--b),var(--api) 0);-webkit-mask:radial-gradient(closest-side,#0000 70%,#000 71%)}.ringbox{position:relative}.ringbox svg{position:absolute;inset:0;margin:auto;width:38px;height:38px;color:var(--text)}
+.row{display:flex;align-items:center;gap:18px}.fact .big{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}.fact p{color:var(--soft);font-weight:500}.key{display:flex;gap:14px;margin-top:12px;font-size:14px;font-weight:600;flex-wrap:wrap}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .big{font-size:30px}.two .card{padding:16px 18px}
+.phones{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.phones i{width:14px;height:22px;border-radius:4px;border:2px solid var(--good);background:linear-gradient(0deg,var(--good) var(--f),#0000 0)}
+h2{font-size:19px;margin-bottom:12px}
+.sw{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600;cursor:pointer}.sw input{appearance:none;flex:none;width:50px;height:30px;margin:0;border-radius:15px;background:var(--soft);position:relative;cursor:pointer;transition:.25s}.sw input::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.3s cubic-bezier(.3,1.6,.5,1)}.sw input:checked{background:#1E8E5A}.sw input:checked::after{left:24px}
+.save{margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--goodbg);color:var(--good);font-weight:700}
+.year{margin-top:12px}.year span{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;padding:4px 2px;color:var(--soft);font-weight:500}.year b{font:700 21px Sora,sans-serif;color:var(--ink)}#many{flex-wrap:nowrap}#many button{flex:1;padding:0 6px}
+
 /* missions */
-.prog{display:flex;align-items:center;gap:14px;margin:18px 0 22px}.prog div{flex:1;height:12px;border-radius:6px;background:#DDE4EB;overflow:hidden}.prog i{display:block;height:100%;background:var(--tree);transition:width .5s}.prog b{font:700 20px Inter,sans-serif;white-space:nowrap}
-.mis{border-top:1px solid var(--line)}.mis:last-child{border-bottom:1px solid var(--line)}
-.mis>button{display:flex;width:100%;gap:14px;align-items:center;min-height:72px;border:0;background:none;text-align:left;padding:10px 0;cursor:pointer}.mis>button:hover h3{text-decoration:underline}
-.mis>button>span:nth-child(2){flex:1}.mis small{font-size:14px;color:var(--soft);display:block}
-.dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px dashed #7C8E9F;display:grid;place-items:center;color:#fff;font-weight:700}.mis.done .dot{background:var(--good);border:2px solid var(--good)}
-.pts{background:var(--text-w);color:#2b2000;font-weight:700;border-radius:14px;padding:3px 11px;font-size:14px;white-space:nowrap}
-.body{padding:0 0 20px 48px}.body[hidden]{display:none}
-.step{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.step input{width:22px;height:22px;accent-color:var(--good);flex:none;margin:0}
-.tool{background:var(--bg);border-radius:12px;padding:16px;margin-top:10px}.tool input,.tool textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #8797A6;border-radius:8px;background:#fff;margin-bottom:8px;font-size:16px}.tool textarea{min-height:118px;resize:vertical;display:block}
+.prog{align-self:flex-start;width:260px;height:12px;margin:14px 0 0 min(4vw,60px);border-radius:6px;background:var(--track);overflow:hidden}.prog i{display:block;height:100%;border-radius:6px;background:#2BAE66;transition:width .8s cubic-bezier(.3,1.3,.5,1)}
+.mis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:min(1200px,100%);perspective:900px}
+.mis .card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,background .4s;padding:18px;display:flex;flex-direction:column}.mis .card.done{background:var(--goodbg)}
+.mis .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mis .top svg{width:30px;height:30px;color:var(--brand)}.mis .top b{padding:3px 11px;border-radius:14px;background:var(--goodbg);color:var(--good)}.mis .done .top b{background:var(--solid)}
+.mis h3{font-size:19px;margin-bottom:8px}.step{display:flex;gap:11px;align-items:center;min-height:44px;line-height:1.3;cursor:pointer;font-weight:500}.step input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:9px;cursor:pointer;display:grid;place-items:center}.step input:checked{background:#1E8E5A;border-color:#1E8E5A}.step input:checked::after{content:"✓";color:#fff;font-weight:700}
+.link{align-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+dialog{width:min(480px,calc(100% - 32px));color:var(--ink);background:var(--solid);border:0;border-radius:26px;padding:24px}dialog::backdrop{background:#04152bb0}dialog input,dialog textarea{width:100%;min-height:48px;margin-top:10px;padding:10px 14px;border:1px solid var(--soft);border-radius:14px;background:none}dialog textarea{height:120px;resize:none}dialog .row{margin-top:14px;gap:10px}
+
 /* learn */
-.q{font:600 22px/1.25 Inter,sans-serif}.ans{display:grid;gap:8px;margin:14px 0}.ans button{min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;cursor:pointer}.ans button:hover:enabled{border-color:var(--blue)}.ans .ok{background:var(--good-bg);border-color:var(--good)}.ans .no{background:#FFE9E1;border-color:#B5451C}.ans button:disabled{cursor:default}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700 20px Inter,sans-serif;color:var(--blue);white-space:nowrap}dd{margin:0}a{color:#00508F}ol{padding-left:22px}
-#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140px);background:var(--good);color:#fff;font-weight:600;padding:13px 22px;border-radius:26px;transition:transform .35s;z-index:9;width:max-content;max-width:90vw;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
-@media(max-width:860px){.app{display:block}.campus{position:relative;height:292px}.campus svg{top:48px;height:calc(100% - 48px)}.cap{padding:12px 18px}.cap b{font-size:17px;white-space:nowrap}.live .num{font-size:32px}.live .num small{font-size:16px}.key{padding:0 18px 9px;font-size:13px;gap:0;justify-content:space-between}
-.panel{padding:24px 20px 110px}.how button{gap:12px}nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;gap:0;background:#fff;border-top:1px solid var(--line)}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:62px;border-radius:0;font-size:13px;padding:0}nav a[aria-current]{background:#fff;color:var(--blue);box-shadow:inset 0 4px var(--blue)}#toast{bottom:78px}.body{padding-left:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* theme: THI blue, white cards with thin borders, 8 px corners */
-:root{--blue:#003A70;--sky:#0068BF;--night:#003A70;--line:#C3CAD1;--bg:#F1F3F5;--soft:#56616C;--wall:#14609F}
-body{color:#26323D}h1{font-size:clamp(26px,2.7vw,34px);font-weight:600;line-height:1.2}h2{font-size:19px;color:var(--blue)}h3{font-size:16.5px;color:var(--blue)}
-.panel{padding:0 0 56px;max-width:none;background:#fff}main,nav{max-width:680px}
-nav{margin:16px 28px;padding:4px;gap:4px;background:#EAEDF0;border-radius:8px}nav a{flex:1;justify-content:center;border-radius:6px;font-weight:500}nav a:hover{background:#DDE3E8}
-.top{background:var(--blue);color:#fff;margin:0 -28px 22px;padding:22px 28px}.top h1{color:#fff}.top p{margin:6px 0 0;color:#DCE8F3}
-section{padding:0 28px}main{max-width:none}section>*:not(.top){max-width:640px}
-.btn{border-radius:8px;border-width:1px;font-weight:600}.btn:hover{background:#002B55;border-color:#002B55}.btn.sec{color:var(--sky);border-color:var(--sky)}.btn.sec:hover{background:#EAF4FC}
-#s-home>.row .btn,#s-check .row .btn{width:100%}
-.how{border:0;display:grid;gap:10px;margin-top:12px}.how li{border:1px solid var(--line);border-radius:8px}.how li:hover{border-color:var(--sky);background:#F3F9FE}.how button{padding:14px 16px}.how button:hover h3,.mis>button:hover h3{text-decoration:none}.how svg{border-radius:50%}.how span{color:var(--sky)}
-.pre button{border-width:1px;font-weight:500}.pre button:hover{border-color:var(--sky)}.pre button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-label.sl{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:14px 16px 0;margin-top:16px}label.sl output{font-size:26px}input[type=range]{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:4px 16px 10px;height:58px}
-.ring{width:210px;height:210px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--text-w) var(--a),var(--img-w) 0)}.ring.zero{background:#E3E7EB}.ring>div{width:172px;height:172px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}.ring .num{font-size:38px;font-weight:600;color:var(--blue)}.ring small{color:var(--soft);font-size:15px}
-.phones{justify-content:center}#cmp{text-align:center}.legend{justify-content:center;gap:26px;font-weight:500}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.facts div{border:1px solid var(--line);border-radius:8px;padding:13px 14px;font-size:14px}.facts b{font-size:22px;font-weight:600;margin-bottom:3px}
-.tip{background:#EAF7EF;border:1px solid #9CD3B0;border-radius:8px}
-.sw{background:var(--bg);border:0;border-radius:8px;padding:12px 16px;margin-bottom:8px}.sw b{font-weight:500}.save{font-size:17px}
-.prog b{font-size:17px;font-weight:600}#list{display:grid;gap:10px}.mis,.mis:last-child{border:1px solid var(--line);border-radius:8px;padding:0 16px}.mis.done{border-color:#7CC79A;background:#F2FAF5}
-.pts{background:#E6F2FB;color:#00508F;font-weight:600}.body{padding-left:0}.tool{border-radius:8px}.tool input,.tool textarea{border-color:var(--line)}
-.q{font-size:19px}.ans button{border-width:1px;border-radius:8px;font-weight:500}.ans button:hover:enabled{border-color:var(--sky);background:#F3F9FE}a{color:var(--sky)}nav a[aria-current]{color:#fff}dt{font-size:17px}
-@media(max-width:860px){.panel{padding:0 0 100px}section{padding:0 18px}.top{margin:0 -18px 18px;padding:18px}nav{margin:0;padding:0;gap:0;max-width:none;background:#fff;border-radius:0}nav a{border-radius:0}nav a[aria-current]{color:var(--blue)}.top{border-top:1px solid #2C659A}.facts{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}.facts b{font-size:19px}}
-/* life on the campus */.w{rx:1.5px}#sign{filter:drop-shadow(0 0 5px #9FD4FF99)}
-@keyframes blink{0%,55%,100%{opacity:1}60%,95%{opacity:.15}}@keyframes glow{0%,100%{opacity:0}50%{opacity:.35}}@keyframes twinkle{50%{opacity:.15}}@keyframes flick{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.35}}
-@keyframes drive{from{transform:translateX(-1000px)}to{transform:translateX(1500px)}}@keyframes walk{from{transform:translateX(1250px)}to{transform:translateX(-750px)}}@keyframes bob{50%{transform:translateY(-2px)}}@keyframes sway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
-#lamp{animation:blink 1.8s infinite}#halo{animation:glow 1.8s infinite}#stars circle{animation:twinkle 4s infinite;animation-delay:var(--d)}
-.w.live{animation:flick 5s infinite;animation-delay:var(--d)}.tree.on{animation:sway 5s ease-in-out infinite}
-#bus{animation:drive 22s linear infinite}#walker{animation:walk 60s linear infinite}#walker g{animation:bob .6s infinite}
-.campus{background:linear-gradient(var(--top,#003A70),var(--low,#0B4F8A))}#stars{transition:opacity .3s}
-#play{margin-top:8px;min-height:36px;padding:0 13px;border:1px solid #fff9;border-radius:18px;background:#00254A66;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}#play:hover{background:#00254ACC}
-@keyframes drift{from{transform:translateX(-800px)}to{transform:translateX(1400px)}}#clouds{transition:opacity .3s}#clouds g{animation:drift var(--s) linear infinite;animation-delay:var(--d)}
-@keyframes fly{0%{transform:translate(-900px,60px)}45%,100%{transform:translate(1500px,-60px)}}#plane{animation:fly 48s linear infinite -4s}#plane circle{animation:blink 1.1s infinite}
+#s-learn h1{font-size:clamp(28px,3.6vw,44px);text-align:center}.gap{height:27vh;min-height:190px;pointer-events:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:min(960px,100%)}.tabs button{min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:700;backdrop-filter:blur(14px)}.tabs button[aria-pressed=true]{background:var(--brand);color:var(--on)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(1080px,100%);margin-top:16px}.pair .card{padding:24px}.pair .big{font-size:50px;font-weight:800}.do{margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--goodbg);color:var(--good);font-weight:600}.src{margin-top:12px;font-size:14px}
+.q{font:700 20px/1.3 Sora,sans-serif;margin:2px 0 12px}.ans{display:grid;gap:8px}.ans button{min-height:48px;padding:0 16px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--solid);font-weight:600}.ans button:hover:enabled{border-color:var(--brand)}.ans .ok{background:var(--goodbg);border-color:var(--good);color:var(--good)}.ans .no{border-color:var(--img)}#quiz .btn{margin-top:12px;min-height:48px}#quiz p.why{margin-top:10px}
+details{width:min(1080px,100%);margin-top:16px}summary{min-height:44px;padding-top:9px;font-weight:700;cursor:pointer}details li{margin:8px 0}
+
+#toast{position:fixed;z-index:9;left:50%;top:80px;translate:-50% -20px;max-width:calc(100% - 32px);padding:12px 22px;border-radius:24px;background:#157347;color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:.35s}#toast.on{opacity:1;translate:-50% 0}
+.sw:has(:disabled){opacity:.5}.off3d{display:none}.no3d.home .off3d{display:block;position:fixed;inset:45% 0 auto;text-align:center}.no3d .pin{display:none!important}
+#tip3{position:fixed;z-index:4;left:0;top:0;padding:7px 14px;border-radius:16px;background:var(--solid);font-weight:600;font-size:15px;box-shadow:var(--shadow);pointer-events:none}.hint{order:5;margin-top:8px;padding:3px 14px;border-radius:14px;background:var(--card);font-size:15px;font-weight:600;color:var(--soft)}
+
+@media(max-width:1080px){.meter{align-self:center;margin:0;text-align:center}.prog{align-self:center;margin:10px 0 0}.sides{display:block}.col{margin-bottom:14px}.mis{grid-template-columns:1fr 1fr}.dials{grid-template-columns:repeat(3,1fr)}.dials .btn{grid-column:1/-1;min-height:54px}
+#s-result{padding-top:44vh}#s-missions .low{margin-top:max(120px,calc(50vh - 218px))}#pop{right:auto;top:auto;left:50%;bottom:100px;translate:-50% 0}.sides{max-width:640px}}
+@media(max-width:720px){.view{padding:84px 14px 116px}.bar{top:12px;left:14px;right:14px;gap:8px}.logo{font-size:15px}.chip{padding:0 12px;height:44px}.chip.wh{display:none}
+ .dock{width:calc(100% - 20px);bottom:10px;padding:0 6px}.dock a{width:20%;font-size:12px}.blob{left:6px;width:52px;height:52px;margin-left:calc((100% - 12px)/10 - 26px);transform:none;translate:calc(var(--n)*((100vw - 34px)/5)) 0;transition:translate .55s cubic-bezier(.3,1.4,.5,1)}
+ #s-home>p{font-size:17px}.pin{height:44px;font-size:14px;padding:0 12px 0 4px;gap:6px}.pin i{width:32px;height:32px}
+ #s-check .low{margin-top:max(130px,calc(50vh - 200px))}.hint{display:none}.chip{padding:0 11px}.dials{grid-template-columns:1fr;gap:10px}.dial{padding:12px 16px}.meter .big{font-size:48px}.seg button{padding:0 14px}
+ .mis{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.tabs{gap:6px}.tabs button{font-size:14px;padding:0 2px}.gap{height:21vh;min-height:150px}}
+@media(min-width:721px) and (max-height:760px){.meter .big{font-size:52px}.sides{gap:12px}.col{gap:10px}.view{padding-top:80px;padding-bottom:104px}.phones{display:none}.card{padding:15px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="campus">
-  <div class="cap"><div><b>THI Green AI Portal</b><small>Student concept</small><br><button id="play" aria-label="Play one day and night"></button></div><div class="live"><div class="num"><span id="live"></span> <small>Wh</small></div><small id="lw"></small></div></div>
-  <svg viewBox="0 0 600 590" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Simple drawing of a campus, based on the THI buildings: a glass bridge, a concrete lecture hall, a glass building and a blue tower with the letters THI. The sky follows the time of day, with sun, moon and clouds. Every lit window stands for 5 watt hours. Every finished mission plants a tree.">
-    <g fill="#fff" opacity=".75" id="stars"></g>
-    <g id="sun"><circle r="62" fill="#FFE08A" opacity=".25"/><circle r="36" fill="#FFD34D"/></g><g id="moon"><circle r="27" fill="#F4F1DE"/><circle cx="-8" cy="-7" r="5" fill="#D9D5BC"/><circle cx="9" cy="6" r="7" fill="#D9D5BC"/><circle cx="-6" cy="12" r="3" fill="#D9D5BC"/></g>
-    <g id="clouds" fill="#fff"><g style="--s:110s;--d:-44s"><path transform="translate(0 120) scale(1.15)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:150s;--d:-55s"><path transform="translate(0 190) scale(0.8)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:130s;--d:-72s"><path transform="translate(0 132) scale(0.75)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:170s;--d:-122s"><path transform="translate(0 172) scale(1)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g></g>
-    <g id="plane"><path d="M0 60h54q14 1 18 8-4 5-18 5H8L-4 50h8z" fill="#fff"/><path d="M26 66h16L24 86h-8z" fill="#C9DBEC"/><path d="M14 64h4v3h-4zM22 64h4v3h-4zM30 64h4v3h-4zM38 64h4v3h-4zM46 64h4v3h-4z" fill="#0A4680"/><circle cx="20" cy="86" r="3" fill="#FF5A4A"/></g>
-    <rect x="-3000" y="452" width="6600" height="900" fill="#14603F"/><rect x="-3000" y="500" width="6600" height="12" fill="#2F6E58"/>
-    <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1D6AAE"/><stop offset="1" stop-color="#0B3E70"/></linearGradient><linearGradient id="tw2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A78D1"/><stop offset="1" stop-color="#00508F"/></linearGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs>
-    <path d="M322 452V186L592 154V452z" fill="url(#gl)"/><path d="M400 178L500 166 360 398H322V310zM540 161L592 155V190L470 398H398z" fill="#fff" opacity=".07"/><path d="M330 196H590M330 226H590M330 256H590M330 286H590M330 316H590M330 346H590M330 376H590" stroke="#A9C4DB" stroke-width="2"/>
-    <path d="M322 182L604 149V161L322 195z" fill="#E3EBF2"/><g fill="#12385C" stroke="#8FB4D6" stroke-width="1.5"><path d="M352 176.5l8 -17 30 -3.5 -8 17z"/><path d="M396 171.4l8 -17 30 -3.5 -8 17z"/><path d="M440 166.3l8 -17 30 -3.5 -8 17z"/><path d="M484 161.2l8 -17 30 -3.5 -8 17z"/><path d="M528 156.1l8 -17 30 -3.5 -8 17z"/></g>
-    <rect x="322" y="396" width="270" height="10" fill="#E3EBF2"/><rect x="330" y="406" width="256" height="46" fill="#D9EEFB"/><path d="M396 406V452M428 406V452M460 406V452M492 406V452M524 406V452M556 406V452M588 406V452" stroke="#1D5C96" stroke-width="3"/><rect x="330" y="406" width="66" height="46" fill="#A9713F"/><path d="M336 408V452M343 408V452M350 408V452M357 408V452M364 408V452M371 408V452M378 408V452M385 408V452" stroke="#D09A66" stroke-width="3"/>
-    <rect x="452" y="416" width="52" height="36" fill="#FFF2C9"/><path d="M478 416V452M452 416h52" stroke="#1D5C96" stroke-width="3"/><rect x="442" y="408" width="72" height="7" fill="#0068BF"/>
-    <g transform="translate(6 0) scale(.86 1)"><path d="M118 452V384L166 356L206 372V452z" fill="#9BA9B5"/><path d="M196 452L212 344L300 366V452z" fill="#B7C2CC"/><path d="M196 452L212 344L228 348L222 452z" fill="#7F8E9A"/><path d="M240 392h46v7h-46zM132 404h34v7h-34z" fill="#33475A"/><path d="M150 452v-8h10v-8h10v-8h10v-8h10v-8h10" fill="none" stroke="#61717F" stroke-width="4"/></g>
-    <path d="M28 330h50v122H28z" fill="#A9B6C1"/><path d="M64 330h14v122H64z" fill="#8494A1"/><path d="M25 332h56M25 344h56M25 356h56M25 368h56" stroke="#DCE4EA" stroke-width="5"/>
-    <path d="M96 300V452M14 300V452" stroke="#DCE4EA" stroke-width="5"/><g fill="#3DAE6B"><circle cx="14" cy="233" r="8"/><circle cx="28" cy="231" r="6"/><circle cx="42" cy="234" r="8"/><circle cx="56" cy="232" r="6"/><circle cx="70" cy="230" r="8"/><circle cx="84" cy="233" r="6"/><circle cx="98" cy="231" r="8"/><circle cx="112" cy="234" r="6"/><circle cx="126" cy="232" r="8"/><circle cx="140" cy="230" r="6"/><circle cx="154" cy="233" r="8"/><circle cx="168" cy="231" r="6"/><circle cx="182" cy="234" r="8"/><circle cx="196" cy="232" r="6"/><circle cx="210" cy="230" r="8"/><circle cx="224" cy="233" r="6"/><circle cx="238" cy="231" r="8"/><circle cx="252" cy="234" r="6"/></g>
-    <rect x="4" y="236" width="272" height="66" fill="url(#gl)"/><path d="M-2 237H276M-2 302H276" stroke="#E3EBF2" stroke-width="8"/><path d="M4 270H276" stroke="#A9C4DB" stroke-width="2"/>
-    <path d="M301 104V76" stroke="#E3EBF2" stroke-width="5"/><rect x="272" y="104" width="58" height="348" fill="url(#tw2)"/><rect x="318" y="104" width="12" height="348" fill="#00407A"/><rect x="267" y="98" width="68" height="9" fill="#E3EBF2"/>
-    <g id="sign" fill="#fff"><path d="M278 124h34v9h-12v31h-10v-31h-12z"/><path d="M279 180h10v15h12v-15h10v40h-10v-16h-12v16h-10z"/><path d="M290 236h10v40h-10z"/></g><path d="M284 300h24M284 324h24M284 348h24M284 372h24M284 396h24" stroke="#8CC4F0" stroke-width="7" opacity=".75"/><rect x="282" y="418" width="28" height="34" fill="#00305C"/>
-    <circle id="halo" cx="301" cy="74" r="17" fill="#FF6B4A"/><circle id="lamp" cx="301" cy="74" r="6" fill="#FF6B4A"/>
-    <g id="lights"><path d="M116 428L92 482H140zM536 428L512 482H560z" fill="url(#cone)"/><circle cx="116" cy="426" r="5" fill="#FFE9A8"/><circle cx="536" cy="426" r="5" fill="#FFE9A8"/></g><path d="M116 430V482M536 430V482" stroke="#C3CFD9" stroke-width="3"/>
-    <g id="win"></g>
-    <path d="M404 474c10 -14 20 -10 28 -4s18 4 28 -8M408 474v4M456 468v10" fill="none" stroke="#B98352" stroke-width="5"/>
-    <g id="trees"></g>
-    <g id="walker"><g><circle cx="0" cy="446" r="5" fill="#F2C9A5"/><path d="M-5 453h10v15h-10z" fill="#FF8A5B"/><path d="M-3 468v11M3 468v11" stroke="#DCE8F3" stroke-width="3"/></g></g>
-    <g id="bus"><rect x="0" y="468" width="86" height="32" rx="6" fill="#fff"/><rect x="0" y="488" width="86" height="6" fill="#35A862"/><path fill="#0A4680" d="M7 474h14v11H7zM25 474h14v11H25zM43 474h14v11H43zM62 474h18v11H62z"/><circle cx="19" cy="501" r="7" fill="#12263A"/><circle cx="67" cy="501" r="7" fill="#12263A"/><circle cx="19" cy="501" r="2.5" fill="#C3CAD1"/><circle cx="67" cy="501" r="2.5" fill="#C3CAD1"/><path d="M86 490l46 10v6l-46-9z" fill="#FFE9A8" opacity=".45"/></g>
-  </svg>
-  <div class="key"><span><i style="--c:var(--text-w)"></i>Text <b id="kt"></b></span><span><i style="--c:var(--img-w)"></i>Images <b id="ki"></b></span><span>1 window = 5 Wh</span></div>
-</div>
-<div class="panel">
-<nav aria-label="Main">
-<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg>Home</a>
-<a href="#check"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="currentColor"/></svg>Check</a>
-<a href="#missions"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-5 0-7-3-7-8 5 0 7 3 7 8zm0-2c0-4 2-6 7-6 0 5-2 7-7 7"/></svg>Missions</a>
-<a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zv14"/></svg>Learn</a>
-</nav>
+<div class="bg"></div>
+<canvas id="stage" aria-label="3D model of a small campus with a blue THI tower. Lit windows show your energy use. Every finished mission adds a tree. You can drag it to turn it." role="img"></canvas>
+<header class="bar">
+  <div class="logo">THI Green AI Portal<small>Student concept</small></div>
+  <a class="chip wh" href="#result" aria-label="Energy per week"><svg class="i" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span id="cw"></span></a>
+  <a class="chip pt" href="#missions" aria-label="Points"><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-6M12 15a6 6 0 1 0-5-9 5 5 0 0 0 0 9z"/></svg><span id="cp"></span></a>
+  <button class="chip" id="pause" aria-label="Pause the movement" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button class="chip" id="sun" aria-label="Change between day and night"><svg class="i" viewBox="0 0 24 24" id="sunicon"></svg></button>
+</header>
+
 <main>
-<section id="s-home"><header class="top"><h1 tabindex="-1">Your AI use lights up the campus</h1><p>Every prompt and every AI image needs energy, but you never see it. Here you can. Check your week in 1 minute, without login.</p></header>
-  <div class="row"><button class="btn" data-go="check">Check my week</button></div>
-  <h2>How it works</h2>
-  <ol class="how">
-    <li><button data-go="check"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#E4EEF7"/><path d="M9 16h26M9 29h26" stroke="#003A70" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="16" r="5.5" fill="#003A70"/><circle cx="28" cy="29" r="5.5" fill="#003A70"/></svg><div><h3>Move 2 sliders</h3><p>How many text prompts and images do you use?</p></div><span aria-hidden="true">→</span></button></li>
-    <li><button data-go="result"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#0A4680"/><path fill="#FFC72C" d="M9 9h11v11H9zM24 24h11v11H24z"/><path fill="#FF8A5B" d="M24 9h11v11H24z"/><path fill="#073A6B" d="M9 24h11v11H9z"/></svg><div><h3>Watch the windows</h3><p>More energy means more light in the building.</p></div><span aria-hidden="true">→</span></button></li>
-    <li><button data-go="missions"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#DDF1E4"/><path d="M22 36V22" stroke="#7A4B2A" stroke-width="4"/><circle cx="22" cy="17" r="10" fill="#35A862"/></svg><div><h3>Do a mission, get a tree</h3><p id="next"></p></div><span aria-hidden="true">→</span></button></li>
-  </ol>
-</section>
-<section id="s-check"><header class="top"><h1 tabindex="-1">What did you do with AI this week?</h1><p>Pick a week that looks like yours, or move the sliders. A rough guess is enough.</p></header>
-  <div class="pre" id="pre"></div>
-  <label class="sl" for="t">Text prompts per day <output id="to"></output></label><input id="t" type="range" min="0" max="100" value="20" style="--c:var(--text-w)">
-  <label class="sl" for="i">AI images per week <output id="io"></output></label><input id="i" type="range" min="0" max="50" value="10" style="--c:var(--img-w)">
-  <div class="row"><button class="btn" data-go="result">Show my result</button></div>
-</section>
-<section id="s-result"><header class="top"><h1 tabindex="-1">Your AI week</h1><p>What your AI use needs in one week.</p></header>
-  <div class="ring" id="ring"><div><span class="num"><span id="wh"></span> Wh</span><small>per week</small></div></div>
-  <div class="phones" id="ph" aria-hidden="true"></div><p id="cmp"></p>
-  <div class="legend"><span><i style="--c:var(--text-w)"></i>Text <b id="tw"></b></span><span><i style="--c:var(--img-w)"></i>Images <b id="iw"></b></span></div>
-  <div class="facts"><div><b id="co"></b>CO₂ per week</div><div><b id="eu"></b>electricity cost per week</div></div>
-  <div class="tip"><h3>Your best tip</h3><p id="tip"></p></div>
-  <h2>What if you change something?</h2>
-  <label class="sw"><input type="checkbox" id="w1" role="switch"><span><b>Put 3 small questions into one prompt</b></span></label>
-  <label class="sw"><input type="checkbox" id="w2" role="switch"><span><b>Make only half of the images</b></span></label>
-  <p class="save" id="save" aria-live="polite"></p>
-  <p class="soft">Rough estimate. One long prompt can need more energy than one short prompt.</p>
-  <h2>One week is small. What about the whole campus?</h2><p>If many students use AI like you, for one year:</p>
-  <div class="pre" id="many"><button data-n="100">100 students</button><button data-n="1000">1,000 students</button><button data-n="5000">5,000 students</button></div>
-  <div class="facts" aria-live="polite"><div><b id="yk"></b>electricity</div><div><b id="yc"></b>CO₂</div><div><b id="ye"></b>electricity cost</div></div>
-  <div class="row"><button class="btn" data-go="missions">Start a mission</button><button class="btn sec" data-go="learn">How is this calculated?</button></div>
-</section>
-<section id="s-missions"><header class="top"><h1 tabindex="-1">4 missions, 4 trees</h1><p>Open a mission and tick the steps. When all steps are done, a tree grows on the campus. Points are for good habits, not for using AI more.</p></header>
-  <div class="prog"><div><i id="pb"></i></div><b><span id="pts"></span> / 80 points</b></div>
-  <div id="list"></div><p class="soft">The trees are only in this picture, not real ones.</p>
-</section>
-<section id="s-learn"><header class="top"><h1 tabindex="-1">Do you know your AI?</h1><p>A small quiz, the sources and some tips.</p></header>
-  <div id="quiz" aria-live="polite" style="margin-top:22px"></div>
-  <h2>Where the numbers come from</h2>
-  <dl><dt>0.24 Wh</dt><dd>One text prompt. Typical (median) Gemini text prompt, <a href="https://arxiv.org/abs/2508.15734">Google, 2025</a>.</dd><dt>2.9 Wh</dt><dd>One image. Average of the tested open image models, <a href="https://arxiv.org/abs/2311.16863">Luccioni et al., 2023</a>.</dd><dt>344 g</dt><dd>CO₂ for 1 kWh of electricity in Germany, estimate for 2025, <a href="https://www.umweltbundesamt.de/themen/co2-emissionen-pro-kilowattstunde-strom-2025-nur">Umweltbundesamt</a>. Many AI servers are in other countries, so the real number can be different.</dd><dt>37 ct</dt><dd>Average price for 1 kWh in German homes in 2026, <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a>. The AI company pays another price.</dd><dt>15 Wh</dt><dd>One phone charge. Our own assumption.</dd></dl>
-  <p class="soft">These numbers are rough. Every model is different, new models can be better, and long answers need more than short ones.</p>
-  <h2>Save money too</h2><ul><li>Start with a small or free model. Use a big one only for hard tasks.</li><li>If you use an API, you pay for every token. Short prompts and short answers cost less.</li><li>Before you pay for a plan, check if you really use it every week.</li></ul>
-  <h2>Before you ask an AI</h2><ol><li>Do I need AI for this?</li><li>Can I put my questions into one prompt?</li><li>Do I really need an image?</li><li>Is there private data in my prompt? Then take it out.</li><li>Did I check the answer?</li></ol>
-  <div class="row"><button class="btn sec" id="reset">Delete my data and start again</button></div>
-</section>
-</main></div></div>
+<section class="view" id="s-home"><h1 tabindex="-1">Your AI needs energy.</h1><p>See how much. It takes 1 minute.</p><small class="hint">Drag to turn. Click everything.</small><a class="btn" href="#check">Check my AI week <span aria-hidden="true">→</span></a></section>
+
+<section class="view" id="s-check"><div class="meter"><h1 class="sm" tabindex="-1">Your AI week</h1><div class="big"><span id="wh"></span><small>Wh</small></div><p id="ch"></p></div>
+  <div class="low"><div class="seg" id="pre" role="group" aria-label="Examples"></div><div class="dials" id="dials"></div></div></section>
+
+<section class="view" id="s-result"><h1 class="sm" tabindex="-1">Your result for one week</h1><div class="sides">
+  <div class="col">
+    <div class="card fact"><div class="row"><div class="ringbox"><div class="ring" id="ring"></div><svg class="i" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><div><div class="big" id="rw"></div><p>energy</p></div></div><div class="key" id="key"></div><div class="phones" id="ph" aria-hidden="true"></div><p id="pc"></p></div>
+    <div class="two"><div class="card fact"><div class="big" id="co"></div><p>CO₂</p></div><div class="card fact"><div class="big" id="eu"></div><p>electricity cost</p></div></div>
+    <div class="save" id="tip" style="margin:0"></div>
+  </div>
+  <div class="col r">
+    <div class="card"><h2>What if I…</h2><label class="sw"><input type="checkbox" role="switch" id="w1">ask 3 questions in one prompt</label><label class="sw"><input type="checkbox" role="switch" id="w2">make half as many images</label><p class="save" id="save" aria-live="polite"></p></div>
+    <div class="card"><h2>One year, many students</h2><div class="seg" id="many" role="group" aria-label="Number of students"><button data-n="100">100</button><button data-n="1000">1,000</button><button data-n="5000">5,000</button></div><div class="year" aria-live="polite"><span><b id="yk"></b>energy</span><span><b id="yc"></b>CO₂</span><span><b id="ye"></b>cost</span></div></div>
+    <a class="btn" href="#missions">Save energy <span aria-hidden="true">→</span></a>
+  </div></div></section>
+
+<section class="view" id="s-missions"><div class="meter"><h1 class="sm" tabindex="-1">4 missions, 4 trees</h1><div class="big"><span id="pts"></span><small>/ 80 points</small></div></div><div class="prog"><i id="pb"></i></div><div class="low mis" id="list"></div></section>
+
+<section class="view" id="s-learn"><h1 tabindex="-1">Know your AI</h1><div class="gap"></div><div class="tabs" id="tabs" role="group" aria-label="Topics"></div><div class="pair"><div class="card" id="topic" aria-live="polite"></div><div class="card" id="quiz" aria-live="polite"></div></div>
+  <details class="card"><summary>Sources and how we calculate</summary><ul>
+    <li><b>0.24 Wh</b> for one text prompt: median Gemini prompt, <a href="https://arxiv.org/abs/2508.15734">Google, 2025</a></li>
+    <li><b>2.9 Wh</b> for one image: average of open image models, <a href="https://arxiv.org/abs/2311.16863">Luccioni et al., 2023</a></li>
+    <li><b>344 g CO₂</b> for 1 kWh in Germany, estimate for 2025, <a href="https://www.umweltbundesamt.de/themen/co2-emissionen-pro-kilowattstunde-strom-2025-nur">Umweltbundesamt</a></li>
+    <li><b>37 ct</b> for 1 kWh in German homes in 2026, <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a>. AI companies pay a different price.</li>
+    <li><b>Our own assumptions:</b> one API call needs the same energy as one text prompt. One phone charge is 15 Wh.</li>
+    <li><b>Water:</b> about 0.26 ml for one text prompt, also from the Google paper</li>
+    <li>All results are rough estimates. Long answers need more, and many AI servers are in other countries.</li></ul>
+    <button class="btn sec" id="reset">Delete my data</button></details></section>
+</main>
+
+<nav class="dock" aria-label="Main" id="dock"><span class="blob"></span>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg>Home</a>
+<a href="#check"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Check</a>
+<a href="#result"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Result</a>
+<a href="#missions"><svg viewBox="0 0 24 24"><path d="M12 21v-6M12 15a6 6 0 1 0-5-9 5 5 0 0 0 0 9z"/></svg>Missions</a>
+<a href="#learn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"/></svg>Learn</a></nav>
+<div id="pins"></div><div id="tip3" hidden aria-hidden="true"></div><p class="off3d">The 3D campus needs WebGL. Everything else works.</p>
+<div class="card" id="pop" hidden role="status"></div>
+<dialog id="tool" aria-labelledby="tt"><h2 id="tt">3 questions, 1 prompt</h2><input id="q0" aria-label="Question 1" placeholder="Question 1"><input id="q1" aria-label="Question 2" placeholder="Question 2"><input id="q2" aria-label="Question 3" placeholder="Question 3"><textarea id="qo" aria-label="Your one prompt" readonly></textarea><div class="row"><button class="btn" id="copy">Copy</button><button class="btn sec" id="close">Close</button></div></dialog>
 <div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
-const TEXT_WH = 0.24, IMAGE_WH = 2.9, PHONE_WH = 15, WINDOW_WH = 5, CO2_G = 0.344, EURO = 0.37 / 1000; // per Wh
+"use strict";
+const $ = id => document.getElementById(id), svg = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TEXT_WH = 0.24, IMAGE_WH = 2.9, API_WH = 0.24, PHONE_WH = 15, WINDOW_WH = 5, CO2_G = 0.344, EURO = 0.37 / 1000; // per Wh
 const PAGES = ["home", "check", "result", "missions", "learn"];
-const PRESETS = [["A few questions", 5, 0], ["Term paper week", 20, 10], ["Making posters", 10, 30]];
+const PRESETS = [["A few questions", 5, 0, 0], ["Term paper", 20, 10, 0], ["Posters", 10, 30, 0], ["Coding with API", 10, 0, 300]];
+const DIALS = [
+  {id: "t", n: "Chat prompts", u: "per day", max: 100, step: 1, c: "--text", i: '<path d="M4 5h16v11H9l-5 4z"/>'},
+  {id: "i", n: "AI images", u: "per week", max: 50, step: 1, c: "--img", i: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/>'},
+  {id: "a", n: "API calls", u: "your code, per week", max: 500, step: 10, c: "--api", i: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'}];
 const MISSIONS = [
-  {n: "One good prompt", d: "Put 3 small questions into one prompt.", p: 20, s: ["I collected my questions first", "I sent them in one prompt"]},
-  {n: "Day without AI images", d: "Use a sketch or a free photo.", p: 30, s: ["I made a sketch or found a free photo", "I made no AI image today"]},
-  {n: "Think first", d: "Write down 3 own ideas before you ask AI.", p: 20, s: ["I wrote down 3 own ideas", "Only then I asked the AI"]},
-  {n: "Fact check", d: "Check one AI answer with a real source.", p: 10, s: ["I picked one fact from an AI answer", "I found it in a real source, or I didn't use it"]}];
+  {n: "One good prompt", p: 20, s: ["I collected my questions", "I sent them in one prompt"], i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>'},
+  {n: "Day without images", p: 30, s: ["I used a sketch or a free photo", "I made no AI image today"], i: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>'},
+  {n: "Think first", p: 20, s: ["I wrote down 3 ideas of my own", "Then I asked the AI"], i: '<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"/>'},
+  {n: "Fact check", p: 10, s: ["I picked one fact from an answer", "I checked it in a real source"], i: '<circle cx="11" cy="11" r="7"/><path d="M8 11l2 2 4-4M16 16l5 5"/>'}];
+const TOPICS = [
+  {k: "AI", b: "Word by word", l: "ChatGPT is an LLM, a large language model. It computes every word in a data centre. An API is the way your code talks to it.", d: "Short question, short answer: less to compute."},
+  {k: "Energy", c: "#8F6200", b: "12×", l: "One image needs about 12 times more energy than one text prompt.", d: "Make a sketch first. Generate only the final image.", i: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', at: [3.2, 7.2, -1.5]},
+  {k: "CO₂", c: "#157347", b: "344 g", l: "CO₂ per kWh of electricity in Germany. Data centres also need water for cooling.", d: "Put small questions into one prompt.", i: '<path d="M7 18a5 5 0 1 1 1-9 6 6 0 0 1 11 3 3 3 0 0 1 0 6z"/>', at: [-7.2, 7.8, -4.4]},
+  {k: "Cost", c: "#0060B0", b: "Per token", l: "A token is a small piece of a word. With an API you pay for every token.", d: "Start with a small or free model. Use a big one only for hard tasks.", i: '<path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h8"/>', at: [-1.1, 9.9, -1.2]},
+  {k: "Safe use", c: "#B4461A", b: "Check it", l: "AI can be wrong. And your private data does not belong in a prompt.", d: "Ask yourself: Do I need AI here? Is my prompt private? Is the answer true?", i: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', at: [-4.6, 2.9, 2.6]}];
 const QUIZ = [
-  ["What needs more energy?", ["One text prompt", "One AI image", "Both the same"], 1, "With our numbers one image needs about 12 times more than one text prompt."],
-  ["How many text prompts are about one phone charge?", ["About 6", "About 60", "About 6000"], 1, "15 Wh divided by 0.24 Wh is about 62 prompts. One prompt is small, but many prompts count."],
-  ["You have 3 small questions. What is a good idea?", ["3 chats at the same time", "Put them into one prompt", "Ask each question twice"], 1, "One prompt is often enough. You also get answers that fit together."]];
-const $ = id => document.getElementById(id), fresh = () => ({t: 20, i: 10, steps: {}});
-let state = fresh(), quiz = {n: 0, pick: null, ok: 0}, many = 1000, timer;
+  ["What needs more energy?", ["One AI image", "One text prompt", "Both the same"], 0, "One image needs about 12 times more."],
+  ["How many prompts are one phone charge?", ["About 6", "About 60", "About 6000"], 1, "15 Wh divided by 0.24 Wh is about 62."],
+  ["You have 3 small questions. Best idea?", ["3 chats", "Ask twice", "One prompt"], 2, "One prompt is often enough."]];
+
+const fresh = () => ({t: 20, i: 10, a: 0, steps: {}});
+let state = fresh(), quiz = {n: 0, pick: null, ok: 0}, many = 1000, topic = 0, page = "home", night = false, timer, lastWh = null;
 try { state = {...state, ...JSON.parse(localStorage.getItem("greenai"))}; } catch (e) {}
 const save = () => { try { localStorage.setItem("greenai", JSON.stringify(state)); } catch (e) {} };
 const isDone = k => MISSIONS[k].s.every((_, j) => state.steps[k + "-" + j]);
 
-/* picture: 64 windows, 4 trees */
-let w = [];
-for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) w.push([338 + c * 30.5, 204 + r * 30, 24, 18]);
-for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) w.push([14 + c * 32, 246 + r * 29, 24, 18]);
-$("win").innerHTML = w.map(a => `<rect class="w" x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}"/>`).join("");
-[...$("win").children].forEach((e, k) => e.style.setProperty("--d", -(k * 13 % 50) / 10 + "s"));
-const order = [...$("win").children].map((e, k) => [e, (k * 37 + 11) % 64]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
-$("trees").innerHTML = [[38, 482], [264, 488], [474, 488], [562, 482]].map(([x, y]) => `<ellipse class="spot" cx="${x}" cy="${y}" rx="20" ry="7"/><g class="tree"><rect x="${x - 4}" y="${y - 48}" width="8" height="48" fill="#8A5A36"/><circle cx="${x - 14}" cy="${y - 58}" r="20" fill="#2B8F52"/><circle cx="${x + 14}" cy="${y - 60}" r="20" fill="#35A862"/><circle cx="${x}" cy="${y - 80}" r="23" fill="#4CC07A"/></g>`).join("");
-$("stars").innerHTML = Array.from({length: 46}, (_, k) => `<circle cx="${(k * 173) % 1500 - 450}" cy="${(k * 97) % 330 - 210}" r="${k % 3 ? 1.3 : 2}" style="--d:${-(k * 7 % 40) / 10}s"/>`).join("");
+/* ---------- 3D campus ---------- */
+const world = (() => {
+  const none = {windows() {}, trees() {}, night() {}, topic() {}, drop() {}, pause() {}, face() {}, act() {}};
+  let R; try { R = new THREE.WebGLRenderer({canvas: $("stage"), antialias: true}); } catch (e) { document.body.classList.add("no3d"); return none; }
+  const T = THREE, scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 260), island = new T.Group(), objs = new T.Group(), PI = Math.PI;
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.75)); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  scene.add(island, objs);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(0, 1, x - i), v = smooth(0, 1, y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
+  const fbm = (x, y, o = 4) => { let s = 0, a = .5; for (; o--; a /= 2, x *= 2.03, y *= 2.03) s += a * noise(x, y); return s; };
+  const canvas = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); return c; };
+  const tex = (c, rep, srgb = true) => { const t = new T.CanvasTexture(c); if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); } return t; };
+  const grain = (a, b, f, size = 256) => canvas(size, size, g => { const d = g.createImageData(size, size); for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const k = Math.max(0, Math.min(1, (fbm(x * f, y * f) - .25) * 1.7 + (hash(x, y) - .5) * .22)), p = (y * size + x) * 4; for (let c = 0; c < 3; c++) d.data[p + c] = a[c] + (b[c] - a[c]) * k; d.data[p + 3] = 255; } g.putImageData(d, 0, 0); });
+  const mat = (c, o) => new T.MeshStandardMaterial({color: new T.Color(c).convertSRGBToLinear(), roughness: .7, ...o});
 
-function draw() {
-  const base = {t: state.t * 7 * TEXT_WH, i: state.i * IMAGE_WH}, sum = base.t + base.i;
-  const what = location.hash === "#result", a = what && $("w1").checked, b = what && $("w2").checked;
-  const now = {t: a ? base.t / 3 : base.t, i: b ? base.i / 2 : base.i}, total = now.t + now.i;
-  const lit = Math.round(total / WINDOW_WH), img = Math.round(now.i / WINDOW_WH);
-  order.forEach((e, k) => e.setAttribute("class", "w" + (k < img ? " i" : k < lit ? " t" : "") + (k < lit && k % 4 === 1 ? " live" : "")));
-  $("live").textContent = Math.round(total); $("lw").textContent = `${lit} of 64 windows lit`;
-  $("kt").textContent = Math.round(now.t) + " Wh"; $("ki").textContent = Math.round(now.i) + " Wh";
-  for (const [id, max] of [["t", 100], ["i", 50]]) { $(id).value = state[id]; $(id + "o").textContent = state[id]; $(id).style.setProperty("--p", state[id] / max * 100 + "%"); }
-  document.querySelectorAll("#pre button").forEach((x, k) => x.setAttribute("aria-pressed", PRESETS[k][1] === state.t && PRESETS[k][2] === state.i));
-  const ph = sum / PHONE_WH;
-  $("wh").textContent = Math.round(sum); $("cmp").textContent = `That is about ${ph.toFixed(1)} phone charges. This is a rough estimate.`;
-  $("ph").innerHTML = Array.from({length: Math.ceil(ph)}, (_, k) => `<i style="--f:${Math.min(1, ph - k) * 100}%"></i>`).join("");
-  $("tw").textContent = Math.round(base.t) + " Wh"; $("iw").textContent = Math.round(base.i) + " Wh";
-  $("ring").style.setProperty("--a", (sum ? base.t / sum * 100 : 0) + "%"); $("ring").classList.toggle("zero", !sum);
-  $("tip").textContent = sum === 0 ? "You don't use AI at the moment. Nothing to save here."
-    : base.i >= base.t ? "Images are your biggest part. Make a sketch first and generate only the final one."
-    : base.i > 0 && base.t < 3 * base.i ? "Text and images both count. Put small questions into one prompt."
-    : "Text is your biggest part. Put 3 small questions into one prompt.";
-  const cent = sum * EURO * 100, year = total * 52 * many, f = x => Math.round(x).toLocaleString("en");
-  $("co").textContent = Math.round(sum * CO2_G) + " g"; $("eu").textContent = cent > 0 && cent < 1 ? "under 1 cent" : Math.round(cent) + (Math.round(cent) === 1 ? " cent" : " cents");
-  $("yk").textContent = f(year / 1000) + " kWh"; $("yc").textContent = f(year * CO2_G / 1000) + " kg"; $("ye").textContent = f(year * EURO) + " €";
-  document.querySelectorAll("#many button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === many));
-  $("save").textContent = a || b ? `${Math.round(sum)} Wh becomes ${Math.round(total)} Wh. Look at the windows.` : "Switch something on and look at the windows.";
-}
-/* sky: follows the clock of the computer, index.html?time=12 shows a fixed hour */
-const fixed = parseFloat(new URLSearchParams(location.search).get("time")), DAY = [[0, 58, 112], [11, 79, 138], [70, 58, 110], [226, 132, 92], [24, 104, 170], [134, 196, 234]];
-let playing = 0;
-const clock = () => { if (!isNaN(fixed)) return fixed; const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-function sky(h) {
-  const now = new Date(), day = (now - new Date(now.getFullYear(), 0, 0)) / 864e5, half = 6 + 2.1 * Math.sin(2 * Math.PI * (day - 80) / 365), rise = 12.5 - half, set = 12.5 + half;
-  const light = Math.max(0, Math.min(1, Math.min(h - rise, set - h) / 1.6 + .5)), k = light < .5 ? 0 : 2, m = (light * 2) % 1 + (light === 1 ? 1 : 0);
-  const mix = j => "rgb(" + DAY[k + j].map((v, c) => Math.round(v + (DAY[k + 2 + j][c] - v) * m)).join() + ")";
-  document.querySelector(".campus").style.setProperty("--top", mix(0)); document.querySelector(".campus").style.setProperty("--low", mix(1));
-  $("stars").style.opacity = Math.max(0, .85 - light * 1.7);
-  $("clouds").style.opacity = .13 + light * .77;
-  $("lights").style.opacity = 1 - light;
-  const arc = (id, p) => $(id).setAttribute("transform", `translate(${p * 720 - 60} ${430 - Math.sin(Math.PI * Math.max(-.2, Math.min(1.2, p))) * 390})`);
-  arc("sun", (h - rise) / (set - rise)); arc("moon", ((h - set + 24) % 24) / (24 - set + rise));
-  $("sun").style.opacity = light > .05 ? 1 : 0; $("moon").style.opacity = light < .6 ? 1 : 0;
-}
-const label = () => { $("play").textContent = "▶ Day and night"; };
-$("play").onclick = () => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { playing = playing ? 0 : 1; sky(playing ? (clock() + 12) % 24 : clock()); return; }
-  if (playing) { cancelAnimationFrame(playing); playing = 0; sky(clock()); label(); return; }
-  const from = clock(), t0 = performance.now();
-  (function step(t) { const p = Math.min(1, Math.max(0, (t - t0) / 16000)), h = (from + p * 24) % 24; sky(h); $("play").textContent = "■ " + String(Math.floor(h)).padStart(2, "0") + ":00";
-    if (p < 1) playing = requestAnimationFrame(step); else { playing = 0; sky(clock()); label(); } })(t0);
-};
-label(); sky(clock()); setInterval(() => playing || sky(clock()), 60000);
+  // soft light from all sides for reflections
+  { const e = new T.Scene(), g = new T.SphereGeometry(20, 24, 16), col = [], p = g.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k) / 20, c = y > 0 ? [.55 + .15 * (1 - y), .75 + .15 * (1 - y), 1] : [.28, .36, .3]; col.push(...c); } g.setAttribute("color", new T.Float32BufferAttribute(col, 3)); e.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide}))); const s = new T.Mesh(new T.BoxGeometry(7, 4, 1), new T.MeshBasicMaterial({color: new T.Color(6, 5.6, 5)})); s.position.set(-8, 11, 9); e.add(s); scene.environment = new T.PMREMGenerator(R).fromScene(e, .03).texture; }
+
+  const M = {
+    grass: mat("#ffffff", {map: tex(grain([44, 98, 42], [104, 160, 70], .06), [5, 5]), roughness: 1}), soil: mat("#ffffff", {map: tex(grain([70, 46, 30], [134, 96, 64], .05), [8, 1]), roughness: 1}), rock: mat("#ffffff", {map: tex(grain([74, 72, 74], [140, 134, 128], .035), [5, 3]), roughness: 1, flatShading: true}),
+    road: mat("#ffffff", {map: tex(grain([58, 62, 68], [84, 88, 94], .3), [10, 10]), roughness: .95}), path: mat("#ffffff", {map: tex(grain([172, 164, 150], [214, 206, 192], .2), [3, 3]), roughness: 1}), line: mat("#F4F4EE"), stone: mat("#ffffff", {map: tex(grain([128, 133, 139], [176, 180, 183], .04), [.35, .35]), roughness: .95}), stone2: mat("#ffffff", {map: tex(grain([98, 105, 112], [142, 148, 154], .04), [.35, .35]), roughness: .95}),
+    white: mat("#EEF2F5", {roughness: .45}), steel: mat("#B9C6D1", {metalness: .85, roughness: .32}), glass: mat("#24557F", {metalness: .55, roughness: .12}), blue: mat("#005FAF", {roughness: .28, metalness: .2}), wood: mat("#ffffff", {map: tex(canvas(128, 128, g => { for (let x = 0; x < 128; x++) { const k = fbm(x * .3, 3) * 50 + (x % 16 < 1 ? -55 : 0); g.fillStyle = `rgb(${150 + k},${98 + k * .8},${56 + k * .6})`; g.fillRect(x, 0, 1, 128); } }), [1, 1])}),
+    panel: mat("#ffffff", {metalness: .6, roughness: .18, map: tex(canvas(128, 256, g => { g.fillStyle = "#0B2145"; g.fillRect(0, 0, 128, 256); g.strokeStyle = "#6E8FB8"; g.lineWidth = 2; for (let k = 0; k <= 4; k++) { g.strokeRect(k * 32, -2, 32, 260); } for (let k = 0; k <= 8; k++) g.strokeRect(-2, k * 32, 132, 32); }))}),
+    bark: mat("#ffffff", {map: tex(grain([62, 44, 32], [122, 92, 68], .12), [2, 3]), roughness: 1}), dark: mat("#152433", {roughness: .3, metalness: .4}), tyre: mat("#17191C", {roughness: .9}), gold: mat("#F2B51D", {metalness: .75, roughness: .28}), red: mat("#FF4A30", {emissive: 0xff2a10}), bulb: mat("#FFF1CC", {emissive: 0xffd890}), tail: mat("#7A0D0D", {emissive: 0xff1010, emissiveIntensity: .5}), leaf: mat("#2B9A58", {roughness: .4, metalness: .2}),
+    paint: new T.MeshPhysicalMaterial({color: new T.Color("#C8102E").convertSRGBToLinear(), metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .05}), busp: new T.MeshPhysicalMaterial({color: new T.Color("#F4F7F9").convertSRGBToLinear(), roughness: .3, clearcoat: .8}), busg: new T.MeshPhysicalMaterial({color: new T.Color("#0A8F4F").convertSRGBToLinear(), roughness: .3, clearcoat: .8})};
+  const add = (g, m, x, y, z, to = island) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; to.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, to) => add(new T.BoxGeometry(w, h, d), m, x, y, z, to);
+  const cyl = (a, b, h, m, x, y, z, to, n = 24) => add(new T.CylinderGeometry(a, b, h, n), m, x, y, z, to);
+  const ball = (r, m, x, y, z, to) => add(new T.SphereGeometry(r, 28, 20), m, x, y, z, to);
+  const shape = p => new T.Shape(p.map(a => new T.Vector2(...a))), slab = (s, depth, m, x, y, z, to, bevel = 0) => add(new T.ExtrudeGeometry(s, {depth, bevelEnabled: !!bevel, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 16}), m, x, y, z, to);
+  const label = (text, w, h, size, step) => { const t = tex(canvas(w, h, g => { g.fillStyle = "#fff"; g.font = `800 ${size}px Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; [...(step ? text : [text])].forEach((s, k) => g.fillText(s, w / 2, step ? step * (k + .5) : h / 2)); })); return new T.MeshBasicMaterial({map: t, transparent: true, toneMapped: false}); };
+  const things = [], thing = (name, act, to = island) => { const g = new T.Group(); g.userData = {name, act, b: 0}; to.add(g); things.push(g); return g; };
+  const glowT = tex(canvas(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.25, "rgba(255,255,255,.45)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }));
+  const glows = [], glow = (c, s, x, y, z, to, k = 1) => { const o = new T.Sprite(new T.SpriteMaterial({map: glowT, color: c, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0})); o.scale.setScalar(s); o.position.set(x, y, z); o.raycast = () => {}; o.userData.k = k; to.add(o); glows.push(o); return o; };
+
+  // sky: gradient, moving clouds, sunset, stars
+  const U = {n: {value: 0}, t: {value: 0}, a: {value: 1}, r: {value: 0}, s: {value: new T.Vector2(.8, .7)}};
+  const dome = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({uniforms: U, depthTest: false, depthWrite: false, vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}", fragmentShader: `varying vec2 v;uniform float n,t,a,r;uniform vec2 s;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<5;i++){s+=k*no(p);p=p*2.03+17.;k*=.5;}return s;}
+void main(){float y=v.y;float dusk=4.*n*(1.-n);
+vec3 day=mix(vec3(.90,.955,.985),vec3(.46,.72,.94),pow(y,.75)),nig=mix(vec3(.10,.21,.38),vec3(.012,.028,.085),pow(y,.6));
+vec3 c=mix(day,nig,smoothstep(0.,1.,n));c=mix(c,mix(vec3(.98,.60,.36),vec3(.40,.36,.62),y),dusk*.7);
+vec2 q=vec2((v.x-.5)*a,1.)/(y*.9+.32);q=q*1.15+vec2(t*.018+r*.5,t*.006);
+float f=fb(q),e=fb(q+vec2(-.12,.14)),m=smoothstep(.50,.78,f)*smoothstep(.02,.35,y);
+vec3 cl=mix(vec3(1.),vec3(.70,.79,.88),clamp((e-f)*3.+.35,0.,1.));cl=mix(cl,vec3(1.,.70,.52),dusk*.6);cl=mix(cl,vec3(.16,.24,.38),n*n);
+float g=distance(vec2(v.x*a,v.y),vec2(s.x*a,s.y));c+=(1.-n)*vec3(1.,.86,.6)*(exp(-g*9.)*.55+exp(-g*2.6)*.16);
+vec2 p=vec2(v.x*a+r*.16,v.y)*70.,id=floor(p);float k=h(id);vec2 o=vec2(h(id+3.1),h(id+7.7))*.6+.2;float st=smoothstep(.13,0.,distance(fract(p),o))*step(.90,k)*(.55+.45*sin(t*2.5+k*90.));
+float mw=fb(vec2(v.x*a*2.+v.y*2.5+r*.3,v.y*3.-v.x*a*1.4))*smoothstep(.45,0.,abs(v.y-.75+.35*(v.x-.5)*a));
+c+=n*n*(st*vec3(.95,.97,1.)*(1.+k)+mw*vec3(.07,.09,.15));
+c=mix(c,cl,m*mix(.92,.55,n));gl_FragColor=vec4(c,1.);}`}));
+  dome.frustumCulled = false; dome.renderOrder = -10; dome.raycast = () => {}; scene.add(dome);
+  // moon with dark seas and craters, sun with glow
+  const moonT = tex(canvas(384, 384, (g, w) => { const d = g.createImageData(w, w), cr = []; for (let k = 0; k < 70; k++) { const a = rnd() * 6.28, q = Math.sqrt(rnd()) * .93; cr.push([Math.cos(a) * q, Math.sin(a) * q, .012 + rnd() ** 4 * .11]); }
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const u = x / w * 2.04 - 1.02, v = y / w * 2.04 - 1.02, q = Math.hypot(u, v), p = (y * w + x) * 4; if (q > 1.01) continue; const z = Math.sqrt(Math.max(0, 1 - q * q)), s = 1 + (1 - z) * .5;
+      let l = 214 - 78 * smooth(.47, .62, fbm(u * s * 1.7 + 5.3, v * s * 1.7 + 2.1, 5)) + (fbm(u * s * 9, v * s * 9) - .47) * 70;
+      for (const [cx, cy, cs] of cr) { const e = Math.hypot(u - cx, v - cy) / cs; if (e < 1.35) l += e < .82 ? -20 + (u - cx) / cs * 26 : 24 * (1 - Math.abs(e - 1) / .36) * (1 - (u - cx) / cs * .4); }
+      l *= .5 + .5 * Math.pow(z, .45); l *= smooth(-1.35, .1, -u * .75 - v * .45 + z * .35); d.data[p] = l * 1.02; d.data[p + 1] = l; d.data[p + 2] = l * .93; d.data[p + 3] = 255 * (1 - smooth(.985, 1.01, q)); } g.putImageData(d, 0, 0); }));
+  const moon = new T.Sprite(new T.SpriteMaterial({map: moonT, transparent: true, depthWrite: false, toneMapped: false})), sun = new T.Sprite(new T.SpriteMaterial({depthWrite: false, transparent: true, toneMapped: false, map: tex(canvas(256, 256, g => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); [[0, "rgba(255,255,250,1)"], [.34, "rgba(255,248,214,1)"], [.39, "rgba(255,226,140,.6)"], [.6, "rgba(255,214,120,.2)"], [1, "rgba(255,210,110,0)"]].forEach(a => r.addColorStop(...a)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); }))}));
+  moon.userData = {name: "Moon: make it day", act: () => setNight(false)}; sun.userData = {name: "Sun: make it night", act: () => setNight(true)}; const halo = glow(0xa9c8ff, 1, 0, 0, 0, scene, .5); scene.add(sun, moon); sun.renderOrder = moon.renderOrder = halo.renderOrder = -5;
+
+  // island
+  cyl(11, 11, .5, M.grass, 0, 0, 0, island, 96).castShadow = false; cyl(11, 10.6, .9, M.soil, 0, -.69, 0, island, 96);
+  { const g = new T.CylinderGeometry(10.62, 3.2, 3.6, 40, 5), p = g.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), a = Math.atan2(z, x), q = y > 1.7 ? 1 : .8 + fbm(Math.cos(a) * 2.4 + 9, Math.sin(a) * 2.4 + y * .8 + 9) * .45; p.setXYZ(k, x * q, y + (y < -1.7 ? (fbm(x + 4, z + 4) - .5) * 1.6 : 0), z * q); } g.computeVertexNormals(); add(g, M.rock, 0, -2.92, 0); }
+  const flat = (a, b, m, y) => { const o = add(new T.RingGeometry(a, b, 96), m, 0, y, 0); o.rotation.x = -PI / 2; o.castShadow = false; return o; };
+  flat(8.5, 10.4, M.road, .262); flat(8.4, 8.5, M.path, .29); flat(10.4, 10.5, M.path, .29); for (let k = 0; k < 40; k++) { const a = k / 40 * PI * 2, d = add(new T.PlaneGeometry(.07, .7), M.line, Math.cos(a) * 9.45, .268, Math.sin(a) * 9.45); d.rotation.set(-PI / 2, 0, -a); d.castShadow = false; }
+  { const p = add(new T.PlaneGeometry(1.7, 6.7), M.path, 3.6, .264, 4.9); p.rotation.x = -PI / 2; const q = add(new T.PlaneGeometry(9, 1.1), M.path, -1.5, .266, 3.1); q.rotation.x = -PI / 2; p.castShadow = q.castShadow = false; }
+  { const n = 5200, g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute([-.022, 0, 0, .022, 0, 0, .012, .2, .03], 3)); g.setAttribute("normal", new T.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); const b = new T.InstancedMesh(g, mat("#ffffff", {side: T.DoubleSide, roughness: 1}), n), o = new T.Object3D(), c = new T.Color(); let k = 0; while (k < n) { const a = rnd() * 6.283, q = Math.sqrt(rnd()) * 10.95, x = Math.cos(a) * q, z = Math.sin(a) * q; if ((q > 8.35 && q < 10.55) || (Math.abs(x - 3.6) < .9 && z > 0) || (Math.abs(z - 3.1) < .6 && x < 3 && x > -6.1)) continue; o.position.set(x, .25, z); o.rotation.y = rnd() * 6; o.scale.set(1, .5 + rnd() * .8, 1); o.updateMatrix(); b.setMatrixAt(k, o.matrix); b.setColorAt(k++, c.setHSL(.27 + rnd() * .06, .42, .1 + rnd() * .09)); } b.raycast = () => {}; b.receiveShadow = true; island.add(b); }
+
+  // glass building
+  const main = thing("Glass building: energy", () => { wave = 1.6; popTopic(1); });
+  box(7, 4.55, 3.4, M.glass, 3.2, 3.28, -1.5, main); box(6.7, .8, 3.1, mat("#CFE3EE", {emissive: 0xffd9a0, emissiveIntensity: .12, metalness: .3, roughness: .1}), 3.2, .65, -1.5, main); box(1.9, .82, .12, M.wood, .75, .66, .1, main); box(1.7, .1, 1.1, M.steel, 3.6, 1.06, .55, main); for (const x of [2.85, 4.35]) cyl(.035, .035, .8, M.steel, x, .65, 1, main); for (let k = 0; k < 9; k++) box(.05, .8, .06, M.steel, 1.85 + k * .6, .65, .1, main);
+  box(7.8, .24, 4, M.white, 3.2, 5.86, -1.5, main).rotation.z = .07; for (let r = 0; r < 6; r++) box(7.16, .08, 3.6, M.steel, 3.2, 1.08 + r * .87, -1.5, main); for (let c = 0; c < 9; c++) for (const z of [.24, -3.24]) box(.045, 4.4, .06, M.steel, 3.2 + (c - 4) * .83, 3.28, z, main);
+  const solar = thing("Solar panels: clean power", () => { tilt = 2.6; toast("Solar power makes very little CO₂"); }), pans = []; for (let k = 0; k < 5; k++) { const p = new T.Group(); p.position.set(.7 + k * 1.25, 6.16 + k * .088, -1.5); p.rotation.set(.24, 0, .07); solar.add(p); box(1.08, .07, 2.3, M.panel, 0, .1, 0, p); box(1.14, .04, 2.36, M.steel, 0, .06, 0, p); pans.push(p); }
+  // THI tower
+  const tower = thing("THI tower: cost", () => { flash = 1.8; popTopic(3); });
+  box(1.6, 8.2, 2, M.blue, -1.1, 4.35, -1.2, tower); box(1.86, .2, 2.26, M.white, -1.1, 8.5, -1.2, tower); for (let k = 0; k < 9; k++) box(1.63, .03, 2.03, M.steel, -1.1, .9 + k * .9, -1.2, tower); box(.8, 1, .06, M.dark, -1.1, .75, -.18, tower); cyl(.04, .05, 1, M.steel, -1.1, 9.1, -1.2, tower); ball(.14, M.red, -1.1, 9.65, -1.2, tower); const beacon = glow(0xff4020, 2, -1.1, 9.65, -1.2, tower, 0);
+  const sign = label("THI", 256, 768, 250, 256); for (const s of [1, -1]) { const p = new T.Mesh(new T.PlaneGeometry(1.45, 4.35), sign); p.position.set(-1.1, 6.05, -1.2 + s * 1.03); if (s < 0) p.rotation.y = PI; tower.add(p); } const signG = glow(0x7cc4ff, 6, -1.1, 6, -.1, tower, .35);
+  // glass bridge, concrete hall, silo
+  const bridge = thing("Glass bridge", () => { wave = 1.6; toast("1 lit window = 5 Wh"); });
+  box(6.2, 1.5, 1.9, M.glass, -5, 3.45, -1.4, bridge); box(6.4, .15, 2.1, M.white, -5, 2.66, -1.4, bridge); box(6.4, .15, 2.1, M.white, -5, 4.24, -1.4, bridge); for (let c = 0; c < 9; c++) box(.04, 1.5, .05, M.steel, -5 + (c - 4) * .74, 3.45, -.43, bridge); for (const x of [-7.7, -5.3, -3]) for (const z of [-2.1, -.7]) cyl(.075, .075, 2.4, M.steel, x, 1.45, z, bridge); box(6.2, .12, 1.8, M.soil, -5, 4.33, -1.4, bridge);
+  const hall = thing("Lecture hall: safe use", () => popTopic(4)), rock = (p, d, m, x, z, ry) => { const o = slab(shape(p), d, m, x, .25, z, hall); o.rotation.y = ry; return o; };
+  rock([[0, 0], [0, 1.1], [1.2, 1.7], [2.2, 1.3], [2.2, 0]], 1.6, M.stone2, -6.4, .6, .15); rock([[0, 0], [.35, 2.1], [2.1, 1.5], [2.1, 0]], 1.7, M.stone, -4.4, .5, -.12); box(1, .13, .05, M.dark, -3.1, 1.35, 2.42, hall).rotation.y = -.12; for (let k = 0; k < 5; k++) box(.75, .14, .22, M.stone, -5.1, .32 + k * .14, 2.75 - k * .2, hall);
+  cyl(.62, .62, 2.2, M.stone, -7.5, 1.35, .7, hall, 40); for (let k = 0; k < 4; k++) cyl(.69, .69, .08, M.steel, -7.5, 1.6 + k * .27, .7, hall, 40);
+
+  // windows with a small room behind the glass
+  const room = tex(canvas(128, 104, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, "#fff"); l.addColorStop(.5, "#d8d8d8"); l.addColorStop(1, "#8a8a8a"); g.fillStyle = l; g.fillRect(0, 0, w, h); g.fillStyle = "#fff"; g.fillRect(18, 6, 34, 6); g.fillRect(76, 6, 34, 6); g.fillStyle = "#3b3b3b"; g.fillRect(10, 78, 70, 5); g.fillRect(14, 82, 4, 22); g.fillRect(72, 82, 4, 22); g.fillRect(24, 58, 24, 16); g.beginPath(); g.arc(62, 52, 7, 0, 7); g.fill(); g.fillRect(54, 60, 17, 20); g.fillStyle = "#666"; g.fillRect(96, 40, 22, 64); g.fillStyle = "#999"; for (let k = 0; k < 4; k++) g.fillRect(98, 46 + k * 14, 18, 3); }));
+  const off = mat("#0E2C49", {metalness: .75, roughness: .08}), lm = (c, e) => mat(c, {map: room, emissive: new T.Color(e).convertSRGBToLinear(), emissiveMap: room, roughness: .25}), lit = {t: lm("#FFC72C", "#FFB000"), i: lm("#FF7A45", "#FF5A1E"), a: lm("#35D0E0", "#12C2D6")}, dim = {t: lm("#7A5C10", "#3A2600"), i: lm("#7A3217", "#3A1204"), a: lm("#14606A", "#04323A")}, wins = [], wg = new T.PlaneGeometry(.72, .7), bg = new T.PlaneGeometry(.64, .56);
+  const win = (g, x, y, z, to, back) => { const w = add(g, off, x, y, z, to); w.castShadow = false; if (back) w.rotation.y = PI; wins.push(w); };
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) win(wg, 3.2 + (c - 3.5) * .83, 1.52 + r * .87, .225, main);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) win(bg, -5 + (c - 3.5) * .74, 3.1 + r * .7, -.44, bridge);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) win(wg, 3.2 + (c - 3.5) * .83, 1.52 + r * .87, -3.225, main, 1);
+  const order = wins.map((w, k) => [w, k < 56 ? k * 23 % 56 : 100 + k * 17 % 40]).sort((a, b) => a[1] - b[1]).map(a => a[0]); wins.forEach(w => { w.userData.k = ""; w.userData.b = 0; });
+
+  // wind turbines
+  const blade = shape([[-.07, 0], [.09, 0], [.17, .4], [.05, 2.3], [0, 2.35], [-.05, 2.3]]), rotors = [[-7.2, -4.6, 6.6], [-4.9, -6.6, 5.4]].map(([x, z, h], j) => { const t = thing("Wind turbine: clean power", () => { r.userData.fast = 16; toast("Wind power makes very little CO₂"); }); cyl(.075, .17, h, M.white, x, h / 2 + .25, z, t); const n = box(.24, .24, .6, M.white, x, h + .27, z, t), r = new T.Group(); r.position.set(x, h + .27, z + .4); t.add(r); ball(.15, M.white, 0, 0, 0, r).scale.z = 1.5; for (let k = 0; k < 3; k++) { const b = new T.Group(); b.rotation.z = k * PI * 2 / 3; r.add(b); slab(blade, .03, M.white, 0, .05, 0, b, .012).rotation.y = .35; } r.userData = {fast: 0, w: 1.3 + j * .4}; return r; });
+  // trees: branches and many small leaves
+  const leafT = tex(canvas(128, 128, g => { for (let k = 0; k < 15; k++) { const a = rnd() * 6.28, q = rnd() * 38, s = 13 + rnd() * 9; g.save(); g.translate(64 + Math.cos(a) * q, 64 + Math.sin(a) * q); g.rotate(rnd() * 6.28); const v = 175 + rnd() * 80; g.fillStyle = `rgb(${v},${v},${v * .92})`; g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .75, 0, 0, s); g.quadraticCurveTo(-s * .75, 0, 0, -s); g.fill(); g.strokeStyle = `rgba(90,100,70,.5)`; g.beginPath(); g.moveTo(0, -s); g.lineTo(0, s); g.stroke(); g.restore(); } }));
+  const leafM = mat("#ffffff", {map: leafT, alphaTest: .45, side: T.DoubleSide, roughness: .75}), leafD = new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking, map: leafT, alphaTest: .45}), leafG = new T.PlaneGeometry(.62, .62), d3 = new T.Object3D(), up = new T.Vector3(0, 1, 0);
+  const limb = (a, b, r1, r2, to) => { const d = b.clone().sub(a), o = add(new T.CylinderGeometry(r2, r1, d.length(), 9), M.bark, 0, 0, 0, to); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(up, d.normalize()); };
+  const tree = (x, z, s, hue = .29) => { const g = thing("Tree", () => { g.userData.shake = 1; fall(g); }); g.position.set(x, .25, z); g.scale.setScalar(s); g.rotation.y = rnd() * 6; const V = (a, b, c) => new T.Vector3(a, b, c), top = V(.05, 1.35, 0), tips = [V(.02, 2.35, .02)]; limb(V(0, 0, 0), top, .17, .1, g); limb(top, tips[0], .1, .03, g); for (let k = 0; k < 5; k++) { const a = k * 1.256 + rnd() * .5, t = V(Math.cos(a) * (.62 + rnd() * .2), 1.6 + rnd() * .55, Math.sin(a) * (.62 + rnd() * .2)); limb(V(.03, .95 + k * .09, 0), t, .065, .025, g); tips.push(t); }
+    const n = 620, m = new T.InstancedMesh(leafG, leafM, n), c = new T.Color(); for (let k = 0; k < n; k++) { const t = tips[k % 6], R0 = k % 6 ? .58 : .66, a = rnd() * 6.28, b = Math.acos(rnd() * 2 - 1), q = R0 * (.55 + .45 * Math.sqrt(rnd())), dx = Math.sin(b) * Math.cos(a) * q, dy = Math.cos(b) * q * .85, dz = Math.sin(b) * Math.sin(a) * q; d3.position.set(t.x + dx, t.y + dy, t.z + dz); d3.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); d3.scale.setScalar(.75 + rnd() * .6); d3.updateMatrix(); m.setMatrixAt(k, d3.matrix); m.setColorAt(k, c.setHSL(hue + rnd() * .05 - .02, .6, .15 + smooth(1, 2.9, t.y + dy) * .17 + rnd() * .06)); } m.castShadow = m.receiveShadow = true; m.customDepthMaterial = leafD; g.add(m); g.userData.s = s; return g; };
+  [[7.4, -3.6, .95], [5.6, -5.8, 1.1], [2.2, -7, .9], [-1.5, -6.6, 1.05], [-7.6, 2.7, .7]].forEach(a => tree(...a));
+  for (let k = 0; k < 34; k++) { const m = add(new T.PlaneGeometry(.5, .5), leafM, -7.9 + rnd() * 5.8, 4.45 + rnd() * .12, -1.4 + (rnd() - .5) * 1.5, bridge); m.material = k ? m.material : m.material; m.rotation.set(rnd() * 6, rnd() * 6, 0); }
+  const bush = mat("#3E7F35", {map: leafT, alphaTest: .45, side: T.DoubleSide, roughness: .9}); bridge.children.filter(o => o.material === leafM).forEach(o => o.material = bush);
+  const spots = [[-2.4, 5.6], [1.2, 5.3], [5.9, 5], [6.9, 2.2]].map(([x, z], k) => { const w = thing("Empty place: do a mission", () => { location.hash = "missions"; }); const r = add(new T.RingGeometry(.5, .62, 40), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .85}), x, .3, z, w); r.rotation.x = -PI / 2; const e = add(new T.CircleGeometry(.5, 40), M.soil, x, .285, z, w); e.rotation.x = -PI / 2; r.castShadow = e.castShadow = false; const g = tree(x, z, .001, k === 1 ? .24 : .29); return {w, g, on: 0, s: .001, v: 0}; });
+  // street lamps
+  [[1.9, 4.2], [5.2, 3.4], [-6.3, 4], [-2.6, 3.9], [-3.8, 7.2], [7.7, .6]].forEach(([x, z]) => { const g = thing("Street lamp", () => { g.userData.off = !g.userData.off; g.userData.gl.visible = !g.userData.off; }); cyl(.03, .045, 1.9, M.dark, x, 1.2, z, g, 10); box(.42, .05, .1, M.dark, x + .16, 2.15, z, g); box(.24, .03, .08, M.bulb, x + .22, 2.11, z, g); g.userData.gl = glow(0xffd48a, 2.6, x + .22, 1.95, z, g, .8); });
+
+  // car and bus
+  const wheel = (x, y, z, r, to) => { const g = new T.Group(); g.position.set(x, y, z); to.add(g); cyl(r, r, .16, M.tyre, 0, 0, 0, g, 28).rotation.x = PI / 2; cyl(r * .66, r * .66, .17, M.dark, 0, 0, 0, g, 24).rotation.x = PI / 2; for (let k = 0; k < 5; k++) { const s = box(r * .16, r * 1.2, .185, M.steel, 0, 0, 0, g); s.rotation.z = k * PI / 5; } cyl(r * .16, r * .16, .2, M.steel, 0, 0, 0, g, 12).rotation.x = PI / 2; return g; };
+  const beamT = tex(canvas(64, 64, g => { const l = g.createLinearGradient(0, 0, 64, 0); l.addColorStop(0, "rgba(255,240,200,.75)"); l.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = l; g.beginPath(); g.moveTo(0, 24); g.lineTo(64, 0); g.lineTo(64, 64); g.lineTo(0, 40); g.fill(); })), beamM = new T.MeshBasicMaterial({map: beamT, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending}), beam = (x, to) => { const b = new T.Mesh(new T.PlaneGeometry(3, 1.6), beamM); b.rotation.x = -PI / 2; b.position.set(x + 1.5, .04, 0); b.raycast = () => {}; to.add(b); };
+  const car = thing("Car", () => { boost = 5; horn = 1; }), wheels = []; let boost = 1, horn = 0;
+  { const s = new T.Shape(); s.moveTo(-1.1, .2); s.lineTo(-.96, .2); s.absarc(-.68, .2, .27, PI, 0, true); s.lineTo(.42, .2); s.absarc(.7, .2, .27, PI, 0, true); s.lineTo(1.12, .2); s.quadraticCurveTo(1.2, .3, 1.14, .42); s.quadraticCurveTo(.95, .54, .52, .58); s.lineTo(-.86, .62); s.quadraticCurveTo(-1.12, .62, -1.16, .46); s.closePath(); slab(s, .74, M.paint, 0, 0, -.37, car, .045);
+    const c = new T.Shape(); c.moveTo(-.92, .6); c.quadraticCurveTo(-.66, .92, -.36, .95); c.lineTo(-.02, .94); c.quadraticCurveTo(.26, .86, .55, .58); c.closePath(); slab(c, .62, M.dark, 0, 0, -.31, car, .035); const r = new T.Shape(); r.moveTo(-.66, .87); r.quadraticCurveTo(-.5, .98, -.3, 1); r.lineTo(0, .985); r.quadraticCurveTo(.12, .95, .2, .9); r.quadraticCurveTo(-.2, .96, -.66, .87); slab(r, .62, M.paint, 0, .005, -.31, car, .03); for (const z of [-.36, .36]) { box(.045, .36, .03, M.paint, -.22, .76, z * .97, car); box(.1, .02, .02, M.steel, -.08, .53, z * 1.17, car); box(.12, .08, .1, M.paint, .3, .66, z * 1.22, car); box(.05, .07, .2, M.bulb, 1.15, .42, z * .72, car); box(.05, .07, .22, M.tail, -1.17, .5, z * .72, car); } box(.03, .11, .36, M.dark, 1.19, .28, 0, car); box(.02, .08, .24, M.line, -1.2, .33, 0, car); for (const x of [-.68, .7]) for (const z of [-.36, .36]) wheels.push(wheel(x, .2, z, .21, car)); beam(1.2, car); glow(0xffe9b8, .7, 1.22, .42, .28, car); glow(0xffe9b8, .7, 1.22, .42, -.28, car); }
+  const bus = thing("Campus bus", () => { hop = 1; toast("Bus instead of car: less CO₂"); }); let hop = 0;
+  { const rr = (l, h, r) => { const s = new T.Shape(); s.moveTo(-l + r, 0); s.lineTo(l - r, 0); s.quadraticCurveTo(l, 0, l, r); s.lineTo(l - .05, h - r); s.quadraticCurveTo(l - .06, h, l - r, h); s.lineTo(-l + r, h); s.quadraticCurveTo(-l, h, -l, h - r); s.lineTo(-l, r); s.quadraticCurveTo(-l, 0, -l + r, 0); return s; }; slab(rr(1.5, 1.05, .14), .74, M.busp, 0, .2, -.37, bus, .04); slab(rr(1.505, .3, .1), .76, M.busg, 0, .19, -.38, bus, .04); for (const z of [-.425, .425]) { for (let k = 0; k < 5; k++) box(.46, .4, .02, M.dark, -1.1 + k * .52, .86, z, bus); } for (const x of [-.6, .6]) box(.4, .78, .025, M.dark, x, .64, .425, bus); box(.03, .52, .66, M.dark, 1.5, .86, 0, bus); for (const z of [-.28, .28]) { box(.04, .08, .16, M.bulb, 1.54, .4, z, bus); box(.04, .12, .1, M.tail, -1.54, .45, z, bus); } for (const x of [-.95, .95]) for (const z of [-.36, .36]) wheels.push(wheel(x, .2, z, .2, bus)); beam(1.55, bus); glow(0xffe9b8, .8, 1.58, .42, 0, bus); }
+  // plane
+  const plane = thing("Plane", () => { roll = 1; }, scene); let roll = 0;
+  { const f = add(new T.LatheGeometry([[0, -1.5], [.06, -1.45], [.17, -1], [.24, -.4], [.24, .7], [.2, 1.05], [.1, 1.3], [0, 1.38]].map(a => new T.Vector2(...a)), 28), M.busp, 0, 0, 0, plane); f.rotation.x = PI / 2; const w = shape([[0, .35], [1.7, -.35], [1.7, -.6], [0, -.25]]), t = shape([[0, .2], [.6, -.12], [.6, -.28], [0, -.12]]); for (const s of [1, -1]) { const a = slab(w, .045, M.busp, 0, -.06, 0, plane, .01); a.rotation.x = PI / 2; a.scale.x = s; const b = slab(t, .03, M.blue, 0, .06, -1.2, plane, .008); b.rotation.x = PI / 2; b.scale.x = s; const e = cyl(.1, .085, .42, M.steel, s * .72, -.19, .12, plane, 18); e.rotation.x = PI / 2; } const fin = slab(shape([[-.2, 0], [.25, 0], [-.1, .55], [-.32, .55]]), .035, M.blue, 0, .15, -1.15, plane, .008); fin.rotation.y = -PI / 2; for (const s of [1, -1]) box(.01, .06, 1.3, M.dark, s * .242, .05, 0, plane); box(.26, .07, .1, M.dark, 0, .14, 1.02, plane); plane.userData.g = glow(0xff5040, 1.1, 1.7, 0, -.4, plane, 1); plane.traverse(o => { o.material && o.material.side === 0 && o.scale.x < 0 && (o.material = o.material.clone(), o.material.side = T.DoubleSide); }); }
+  // clouds from many soft puffs, rain on click
+  const puffT = tex(canvas(128, 128, g => { const d = g.createImageData(128, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const u = x / 64 - 1, v = y / 64 - 1, q = Math.hypot(u, v), p = (y * 128 + x) * 4, a = smooth(1, .15, q + (fbm(x * .05, y * .05) - .47) * .9), l = 255 - 42 * smooth(-.4, 1, v); d.data[p] = l * .98; d.data[p + 1] = l * .99; d.data[p + 2] = l; d.data[p + 3] = a * 200 * smooth(1, .85, q); } g.putImageData(d, 0, 0); })), puffM = [];
+  const clouds = [[-8.6, 9.2, -5, 1], [8.8, 9.4, -4, .9], [2.6, 11.4, -8, .8]].map(([x, y, z, s]) => { const g = thing("Cloud: make rain", () => { rain = 3.2; drops.position.set(g.position.x, 0, g.position.z); drops.userData.top = g.position.y; }); g.position.set(x, y, z); g.scale.setScalar(s); for (let k = 0; k < 20; k++) { const m = new T.SpriteMaterial({map: puffT, transparent: true, depthWrite: false, toneMapped: false, rotation: rnd() * .8 - .4}), p = new T.Sprite(m), a = (rnd() - .5) * 2; p.position.set(a * 1.9, (rnd() - .2) * .75 * (1 - Math.abs(a) * .7), (rnd() - .5) * .9); p.scale.setScalar(1.3 + rnd() * 1.1 * (1 - Math.abs(a) * .5)); g.add(p); puffM.push(m); } return g; });
+  const dg = new T.BufferGeometry(), dp = []; for (let k = 0; k < 90; k++) { const x = (rnd() - .5) * 3.6, z = (rnd() - .5) * 1.6; dp.push(x, 0, z, x, .32, z); } dg.setAttribute("position", new T.Float32BufferAttribute(dp, 3)); const drops = new T.LineSegments(dg, new T.LineBasicMaterial({color: 0x9fd0ff, transparent: true, opacity: .8})); drops.visible = false; drops.frustumCulled = false; drops.raycast = () => {}; island.add(drops); let rain = 0;
+  const falling = [], fall = g => { for (let k = 0; k < 12 && falling.length < 40; k++) { const m = new T.Mesh(leafG, bush); m.scale.setScalar(.35); m.position.set(g.position.x + (rnd() - .5) * 1.6, 1.4 + rnd() * 1.4, g.position.z + (rnd() - .5) * 1.6); m.raycast = () => {}; island.add(m); falling.push({m, k: rnd() * 6}); } };
+
+  const hemi = new T.HemisphereLight(0xdcecff, 0x6f8a5a, .5), key = new T.DirectionalLight(0xfff0d8, 2.6); key.position.set(-9, 16, 13); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -13, right: 13, top: 13, bottom: -13, far: 60}); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 3; scene.add(hemi, key);
+
+  // five objects for the learn page: chip, battery, cloud, coin, shield
+  const O = [0, 1, 2, 3, 4].map(k => { const g = new T.Group(); g.position.x = (k - 2) * 4.2; objs.add(g); return g; });
+  { const g = O[0]; box(2.1, 2.1, .3, M.dark, 0, 0, 0, g); box(1.25, 1.25, .12, M.steel, 0, 0, .2, g); for (let k = 0; k < 6; k++) for (const s of [1, -1]) { box(.13, .4, .1, M.gold, -.8 + k * .32, s * 1.2, 0, g); box(.4, .13, .1, M.gold, s * 1.2, -.8 + k * .32, 0, g); } const a = label("AI", 256, 256, 170); a.color.set(0x06284b); const p = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), a); p.position.z = .27; g.add(p); }
+  cyl(1, 1, 2.6, M.blue, 0, 0, 0, O[1], 48); cyl(1.02, 1.02, .65, M.gold, 0, .85, 0, O[1], 48); cyl(.4, .4, .3, M.steel, 0, 1.45, 0, O[1], 32); slab(shape([[.15, .75], [-.45, -.1], [-.03, -.1], [-.15, -.75], [.45, .15], [.05, .15]]), .1, M.white, 0, -.45, .97, O[1], .02);
+  [[1.02, 0, 0], [.78, 1, -.2], [.76, -1, -.2], [.62, .5, .62], [.55, -.45, .6]].forEach(a => ball(a[0], M.white, a[1], a[2], 0, O[2])); { const c = label("CO₂", 512, 256, 190); c.color.set(0x157347); const p = new T.Mesh(new T.PlaneGeometry(1.8, .9), c); p.position.set(0, -.1, 1.06); O[2].add(p); }
+  cyl(1.3, 1.3, .24, M.gold, 0, 0, 0, O[3], 64).rotation.x = PI / 2; { const t = add(new T.TorusGeometry(1.24, .1, 14, 64), M.gold, 0, 0, .1, O[3]), e = label("€", 256, 256, 200); e.color.set(0x6b4300); add(t.geometry, M.gold, 0, 0, -.1, O[3]); for (const s of [1, -1]) { const p = new T.Mesh(new T.PlaneGeometry(1.8, 1.8), e); p.position.z = s * .14; if (s < 0) p.rotation.y = PI; O[3].add(p); } }
+  { const s = new T.Shape(); s.moveTo(0, 1.4); s.quadraticCurveTo(.6, 1.05, 1.15, 1); s.lineTo(1.15, -.1); s.quadraticCurveTo(1, -1, 0, -1.45); s.quadraticCurveTo(-1, -1, -1.15, -.1); s.lineTo(-1.15, 1); s.quadraticCurveTo(-.6, 1.05, 0, 1.4); slab(s, .28, M.leaf, 0, 0, -.18, O[4], .1); const a = box(.2, .72, .12, M.white, -.36, -.2, .27, O[4]), b = box(.2, 1.25, .12, M.white, .22, .04, .27, O[4]); a.rotation.z = .75; b.rotation.z = -.7; }
+
+  /* where the island sits on the screen: left, top, right, bottom, tilt */
+  const area = () => { const w = W, h = H, s = w < 1081; return {home: s ? [0, 215, w, h - 175, .32] : [w * .1, 272, w * .9, h - 92, .3], check: s ? [0, 205, w, Math.max(330, h * .475), .36] : [w * .2, 60, w * .84, h - 315, .36], result: s ? [0, 82, w, h * .43, .34] : [345, 105, w - 345, h - 110, .32], missions: s ? [0, 225, w, Math.max(330, h * .45), .42] : [w * .2, 55, w * .84, h - 345, .42], learn: [w * .03, 135, w * .97, 150 + Math.max(s ? 150 : 190, h * (s ? .21 : .27)), .02]}[page]; };
+  let W = 1, H = 1, az = -.42, vel = 0, down = null, moved = 0, n = 0, nT = 0, cur = null, sel = 1, show = 1, clock = 0, last = 0, orbs = [], run = 1, wave = 0, flash = 0, tilt = 0, blink = 0, cb = 1, bb = 3.6, hover = null, home = 0;
+  const px = {x: 0, y: 0, cx: 0, cy: 0}, v3 = new T.Vector3(), ray = new T.Raycaster(), cv = $("stage");
+  const size = () => { W = innerWidth; H = innerHeight; R.setSize(W, H, false); cam.aspect = W / H; U.a.value = W / H; };
+  const aim = (x, y) => { cv.style.cursor = ""; ray.setFromCamera({x: x / W * 2 - 1, y: 1 - y / H * 2}, cam); if (page === "learn") { const k = O.findIndex(g => ray.intersectObject(g, true).length); return k < 0 ? null : {userData: {name: TOPICS[k].k, act: () => pickTopic(k)}}; } const hit = ray.intersectObjects([island, plane], true)[0]; if (hit) { let o = hit.object; while (o && !o.userData.act) o = o.parent; return o; } return [sun, moon].find(s => s.visible && ray.intersectObject(s).length) || null; };
+  cv.onpointerdown = e => { down = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { px.x = e.clientX / W - .5; px.cx = e.clientX; px.cy = e.clientY; px.new = e.pointerType !== "touch"; if (down === null) return; const d = e.clientX - down; down = e.clientX; moved += Math.abs(d); vel = -d * .006; az += vel; };
+  cv.onpointercancel = () => { down = null; }; cv.onpointerleave = () => { px.new = false; hover = null; $("tip3").hidden = true; };
+  cv.onpointerup = e => { if (down === null) return; down = null; if (moved > 6) return; const o = aim(e.clientX, e.clientY); if (o) { o.userData.b = 1; o.userData.act(); } else $("pop").hidden = true; };
+  const ease = k => still ? 1 : 1 - Math.exp(-k), paint = () => wins.forEach(w => { const k = w.userData.k; w.material = !k ? off : w.userData.b > 0 ? dim[k] : lit[k]; });
+  const frame = ms => {
+    requestAnimationFrame(frame); if (document.hidden) return;
+    const dt = Math.min(.05, (ms - last) / 1000 || .016), go = still || !run ? 0 : 1; last = ms; clock += dt * go; const e = ease(dt * 4), learn = page === "learn";
+    n += (nT - n) * ease(dt * 1.8); if (Math.abs(nT - n) < .002) n = nT; const a = area(), g = [(a[0] + a[2]) / 2, (a[1] + a[3]) / 2, learn ? Math.min((a[2] - a[0]) / 21.5, (a[3] - a[1]) / 4.4) : Math.min((a[2] - a[0]) / 23.5, (a[3] - a[1]) / 15.4), a[4], learn ? 0 : 3.1]; cur = cur ? cur.map((x, k) => x + (g[k] - x) * e) : g;
+    if (down !== null) home = 0; if (home) { az += (-.42 - az) * e; if (Math.abs(az + .42) < .01) home = 0; }
+    if (down === null) { az += vel; vel *= .93; az += Math.sin(clock * .25) * .0006 * go; }
+    const A = learn ? px.x * .25 : az + px.x * .12 * (still ? 0 : 1), D = H / (.5359 * cur[2]);
+    cam.setViewOffset(W, H, W / 2 - cur[0], H / 2 - cur[1], W, H); cam.position.set(Math.sin(A) * Math.cos(cur[3]) * D, cur[4] + Math.sin(cur[3]) * D, Math.cos(A) * Math.cos(cur[3]) * D); cam.far = D + 90; cam.near = Math.max(1, D - 40); cam.lookAt(0, cur[4], 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    show += ((learn ? 0 : 1) - show) * e; island.visible = plane.visible = show > .03; island.scale.setScalar(Math.max(.001, show)); objs.visible = show < .97; objs.scale.setScalar(Math.max(.001, 1 - show)); objs.rotation.y = 0;
+    // day and night
+    const d = learn ? n * .25 : n, sm = W < 1081, sx = W * (sm ? .84 : page === "result" ? .36 : .9), sy = page === "home" ? (sm ? 235 : Math.max(250, H * .3)) : sm ? 120 : page === "result" ? 130 : 175, px1 = 2 * Math.tan(PI / 12) / H; U.n.value = n; U.t.value = clock; U.r.value = A * .5;
+    hemi.intensity = .5 - d * .33; key.intensity = 2.6 - d * 2.05; key.color.setRGB(1 - d * .45, .93 - d * .23, .82 + d * .18); R.toneMappingExposure = .82 - d * .02; for (const m in M) M[m].envMapIntensity = off.envMapIntensity = 1 - d * .72; leafM.envMapIntensity = bush.envMapIntensity = 1 - d * .8; for (const k in lit) { lit[k].emissiveIntensity = .55 + n * .75; lit[k].envMapIntensity = .4; } M.bulb.emissiveIntensity = .1 + n * 2.2; M.tail.emissiveIntensity = .3 + n; beamM.opacity = n * .8; puffM.forEach(m => { m.color.setRGB(1 - n * .72, 1 - n * .64, 1 - n * .48); m.opacity = 1 - n * .3; }); glows.forEach(o => o.material.opacity = n * o.userData.k);
+    const place = (o, x, y, s) => { v3.set(x / W * 2 - 1, 1 - y / H * 2, .5).unproject(cam).sub(cam.position).normalize(); const f = D + 60, c = v3.dot(cam.getWorldDirection(new T.Vector3())); o.position.copy(cam.position).addScaledVector(v3, f / c); o.scale.setScalar(s * px1 * f); };
+    place(sun, sx, sy + n * H * 1.8, sm ? 190 : 300); place(moon, sx, sy + Math.pow(1 - n, .7) * H * 1.3, sm ? 74 : 128); halo.position.copy(moon.position); halo.scale.copy(moon.scale).multiplyScalar(3); sun.visible = n < .6 && !learn; moon.visible = halo.visible = n > .4 && !learn; U.s.value.set(sx / W, 1 - (sy + n * H * 1.8) / H);
+    // life
+    const beat = Math.sin(clock * 3.4) > 0 ? 1 : .08; M.red.emissiveIntensity = beat * 1.6; beacon.material.opacity = beat * (.35 + n * .6); plane.userData.g.material.opacity = Math.sin(clock * 6) > .3 ? .9 : .05;
+    if ((blink -= dt * go) < 0) { blink = .16; const on = wins.filter(w => w.userData.k); wins.forEach(w => { if (w.userData.b > 0) w.userData.b--; }); if (on.length) { const w = on[Math.floor(Math.random() * on.length)]; w.userData.b = 1 + Math.floor(Math.random() * 6); } if (wave <= 0) paint(); }
+    if (wave > 0) { wave -= dt; wins.forEach(w => { const p = (w.getWorldPosition(v3).x + 9) / 18 * 1.1, q = 1.6 - wave; w.material = Math.abs(q - p) < .16 ? lit[w.userData.k || "t"] : w.userData.k ? lit[w.userData.k] : off; }); if (wave <= 0) paint(); }
+    if (flash > 0) flash -= dt; sign.color.setScalar(flash > 0 && Math.sin(flash * 18) > 0 ? .35 : 1); signG.material.opacity = Math.max(n * .35, flash > 0 ? .7 : 0);
+    if (tilt > 0) tilt -= dt; pans.forEach((p, k) => p.rotation.x += ((tilt > 0 ? .75 : .24) - p.rotation.x) * ease(dt * (4 + k * .6)));
+    rotors.forEach(r => { r.userData.fast *= Math.exp(-dt * .9); r.rotation.z -= (r.userData.w + r.userData.fast) * dt * (r.userData.fast > .3 ? 1 : go); }); island.position.y = Math.sin(clock * .8) * .1;
+    boost += (1 - boost) * ease(dt * .8); if (horn > 0) horn -= dt; const cs = .15 * (boost > 1.1 ? boost : go), bs = .11 * go; cb += cs * dt; bb -= bs * dt; car.position.set(Math.cos(cb) * 8.98, .265, Math.sin(cb) * 8.98); car.rotation.y = -cb - PI / 2; car.rotation.z = Math.min(.05, (boost - 1) * .012); if (horn > 0) { M.bulb.emissiveIntensity = 3; beamM.opacity = Math.max(beamM.opacity, .5); }
+    if (hop > 0) hop = Math.max(0, hop - dt * 1.5); bus.position.set(Math.cos(bb) * 9.92, .265 + Math.sin(hop * PI) * .8, Math.sin(bb) * 9.92); bus.rotation.y = -bb + PI / 2; wheels.forEach((w, k) => w.rotation.z -= (k < 4 ? cs : bs) * 45 * dt);
+    if (roll > 0) roll = Math.max(0, roll - dt * .7); const q = clock * .16 + 2.2; plane.position.set(Math.cos(q) * 14, 10.4 + Math.sin(clock * .6) * .3 + Math.sin(roll * PI) * 1.2, Math.sin(q) * 11); plane.rotation.set(0, -q, .22 + roll * PI * 2);
+    clouds.forEach((c, k) => { c.position.x += Math.sin(clock * .12 + k * 2) * .35 * dt * go; });
+    if (rain > 0) { rain -= dt; drops.visible = rain > 0; const p = dg.attributes.position; for (let k = 0; k < 90; k++) { const y = drops.userData.top - .8 - ((ms * .011 + k * 1.37) % (drops.userData.top - 1)); p.setY(k * 2, y); p.setY(k * 2 + 1, y + .32); } p.needsUpdate = true; }
+    spots.forEach(s => { if (still) s.s = s.on || .001; else { s.v += ((s.on || .001) - s.s) * 60 * dt; s.v *= Math.exp(-dt * 7); s.s = Math.max(.001, s.s + s.v * dt); } s.g.userData.s = s.s * 1.05; s.g.visible = s.s > .01; s.w.visible = !s.on; });
+    things.forEach((t, k) => { const u = t.userData; if (u.s !== undefined) { if (u.shake > 0) u.shake = Math.max(0, u.shake - dt * .9); t.scale.setScalar(u.s * (t === hover ? 1.05 : 1)); t.rotation.z = Math.sin(clock * 1.1 + k) * .018 + Math.sin((u.shake || 0) * 26) * (u.shake || 0) * .09; } });
+    for (let k = falling.length; k--;) { const f = falling[k]; f.k += dt * 4; f.m.position.y -= dt * .9; f.m.position.x += Math.sin(f.k) * dt * .7; f.m.rotation.set(f.k, f.k * .7, 0); if (f.m.position.y < .3) { island.remove(f.m); falling.splice(k, 1); } }
+    O.forEach((o, k) => { const w = k === sel ? 1.28 : .9; o.scale.setScalar(o.scale.x + (w - o.scale.x) * e); o.position.y = Math.sin(clock * 1.3 + k) * .16; o.rotation.y = Math.sin(clock * .9 + k * 1.3) * (k === sel ? .75 : .35); o.rotation.x = .1; });
+    orbs = orbs.filter(o => { o.t += dt / .75; const p = Math.min(1, Math.max(0, o.t)); o.m.visible = o.t > 0; o.m.position.set(o.x + (o.to.x - o.x) * p, 12 + (o.to.y - 12) * p * p, 5 + (o.to.z - 5) * p); if (p < 1) return true; island.remove(o.m); return false; });
+    // name of the thing under the mouse
+    if (px.new && down === null && page !== "learn" || learn && px.new) { if ((px.f = (px.f || 0) + 1) % 5 === 0) { hover = aim(px.cx, px.cy); const t = $("tip3"); t.hidden = !hover; cv.style.cursor = hover ? "pointer" : ""; if (hover) t.textContent = hover.userData.name; } $("tip3").style.transform = `translate(${Math.min(W - 230, px.cx + 16)}px,${px.cy + 18}px)`; }
+    R.render(scene, cam);
+    if (page === "home") document.querySelectorAll(".pin").forEach((el, k) => { v3.set(...TOPICS[k + 1].at).applyMatrix4(island.matrixWorld).project(cam); const w = el.offsetWidth; el.style.transform = `translate(${Math.max(8, Math.min(W - w - 8, (v3.x + 1) / 2 * W - 20))}px,${(1 - v3.y) / 2 * H - 66}px)`; });
+  };
+  addEventListener("resize", size); size(); requestAnimationFrame(frame);
+  const orbG = new T.SphereGeometry(.24, 20, 14), orbM = {t: mat("#FFC72C", {emissive: 0xffa000}), i: mat("#FF8A5B", {emissive: 0xff4a10}), a: mat("#4FD8E6", {emissive: 0x18b8cc})};
+  return {
+    windows(t, i, a) { order.forEach((w, k) => w.userData.k = k < i ? "i" : k < i + t ? "t" : k < i + t + a ? "a" : ""); paint(); },
+    trees(on) { spots.forEach((s, k) => s.on = on[k] ? 1 : 0); }, night(x) { nT = x ? 1 : 0; if (!clock) n = nT; }, topic(k) { sel = k; }, pause(x) { run = x ? 0 : 1; }, face() { az = -.42 + Math.atan2(Math.sin(az + .42), Math.cos(az + .42)); home = 1; }, act(name) { const t = [...things, sun, moon].find(o => o.userData.name.startsWith(name)); if (t) t.userData.act(); return !!t; },
+    drop(kind, count) { if (still || orbs.length > 24) return; for (let k = 0; k < Math.min(5, count); k++) { const to = order[(k * 7 + orbs.length) % 40], m = new T.Mesh(orbG, orbM[kind]), p = to.position; m.raycast = () => {}; island.add(m); orbs.push({m, t: -k * .09, x: p.x + (k - 2) * 1.5, to: p}); } }
+  };
+})();
+
+/* ---------- numbers ---------- */
+$("dials").innerHTML = DIALS.map(d => `<div class="card dial" style="--c:var(${d.c})"><div><label for="${d.id}">${d.n}<small>${d.u}</small></label><button data-d="${d.id}" data-v="-1" aria-label="Fewer ${d.n}">−</button><output id="${d.id}o" for="${d.id}"></output><button data-d="${d.id}" data-v="1" aria-label="More ${d.n}">+</button></div><input type="range" id="${d.id}" min="0" max="${d.max}" step="${d.step}"></div>`).join("") + `<a class="btn" href="#result">Result <span aria-hidden="true">→</span></a>`;
 $("pre").innerHTML = PRESETS.map((p, k) => `<button data-p="${k}">${p[0]}</button>`).join("");
-$("list").innerHTML = MISSIONS.map((m, k) => `<div class="mis" id="m${k}"><button aria-expanded="false" aria-controls="b${k}" data-open="${k}"><span class="dot"></span><span><h3>${m.n}</h3><small>${m.d}</small></span><span class="pts">+${m.p}</span></button><div class="body" id="b${k}" hidden>
-${k ? "" : `<div class="tool"><h3>Try it here</h3><p class="soft">Write 2 or 3 small questions. We put them into one prompt.</p><input id="q0" aria-label="Question 1" placeholder="Question 1"><input id="q1" aria-label="Question 2" placeholder="Question 2"><input id="q2" aria-label="Question 3" placeholder="Question 3"><textarea id="qo" aria-label="Your one prompt" readonly></textarea><button class="btn sec" id="copy">Copy the prompt</button></div>`}
-${m.s.map((s, j) => `<label class="step"><input type="checkbox" data-s="${k}-${j}">${s}</label>`).join("")}</div></div>`).join("");
-function merge() {
-  const q = [0, 1, 2].map(k => $("q" + k).value.trim()).filter(Boolean);
-  $("qo").value = q.length ? `Please answer ${q.length === 1 ? "this question" : `these ${q.length} questions`} in one short answer:\n` + q.map((x, k) => `${k + 1}. ${x}`).join("\n") : "Your prompt appears here.";
+$("tabs").innerHTML = TOPICS.map((t, k) => `<button data-topic="${k}">${t.k}</button>`).join("");
+$("pins").innerHTML = TOPICS.slice(1).map((t, k) => `<button class="pin" data-pin="${k + 1}" style="--c:${t.c}"><i>${svg(t.i)}</i>${t.k}</button>`).join("");
+$("list").innerHTML = MISSIONS.map((m, k) => `<div class="card" id="m${k}"><div class="top">${svg(m.i)}<b>+${m.p}</b></div><h3>${m.n}</h3>${m.s.map((s, j) => `<label class="step"><input type="checkbox" data-s="${k}-${j}">${s}</label>`).join("")}${k ? "" : '<button class="link" id="try">Try the prompt tool</button>'}</div>`).join("");
+
+function count(el, to) { if (still || lastWh === null) { el.textContent = to; return; } const from = +el.textContent || 0, t0 = performance.now(); cancelAnimationFrame(el.raf); (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 450)); el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) el.raf = requestAnimationFrame(f); })(t0); }
+function draw() {
+  const base = {t: state.t * 7 * TEXT_WH, i: state.i * IMAGE_WH, a: state.a * API_WH}, sum = base.t + base.i + base.a;
+  const on = page === "result", x = on && $("w1").checked && state.t, y = on && $("w2").checked && state.i, now = {t: x ? base.t / 3 : base.t, i: y ? base.i / 2 : base.i, a: base.a}, total = now.t + now.i + now.a;
+  const lit = Math.round(total / WINDOW_WH), win = {t: 0, i: 0, a: 0}; for (let k = 0; k < lit; k++) { const m = ["t", "i", "a"].reduce((p, q) => now[q] - win[q] * WINDOW_WH > now[p] - win[p] * WINDOW_WH ? q : p); win[m]++; }
+  world.windows(win.t, win.i, win.a); $("w1").disabled = !state.t; $("w2").disabled = !state.i;
+  DIALS.forEach(d => { $(d.id).value = state[d.id]; $(d.id + "o").textContent = state[d.id]; $(d.id).style.setProperty("--p", state[d.id] / d.max * 100 + "%"); });
+  document.querySelectorAll("#pre button").forEach((b, k) => b.setAttribute("aria-pressed", PRESETS[k][1] === state.t && PRESETS[k][2] === state.i && PRESETS[k][3] === state.a));
+  count($("wh"), Math.round(sum)); lastWh = sum; $("cw").textContent = Math.round(sum) + " Wh"; document.querySelector(".chip.wh").setAttribute("aria-label", `Energy per week: ${Math.round(sum)} Wh`);
+  const ph = sum / PHONE_WH; $("ch").textContent = `= ${ph.toFixed(1)} phone charges. 1 lit window = 5 Wh.`; $("pc").textContent = `about ${ph.toFixed(1)} phone charges`;
+  $("ph").innerHTML = Array.from({length: Math.ceil(ph)}, (_, k) => `<i style="--f:${Math.min(1, ph - k) * 100}%"></i>`).join("");
+  $("rw").textContent = Math.round(sum) + " Wh"; $("ring").style.setProperty("--a", (sum ? base.t / sum * 100 : 0) + "%"); $("ring").style.setProperty("--b", (sum ? (base.t + base.i) / sum * 100 : 0) + "%"); $("ring").style.background = sum ? "" : "var(--track)";
+  $("key").innerHTML = [["--text", "Chat", base.t], ["--img", "Images", base.i], ["--api", "API", base.a]].filter(k => k[2]).map(k => `<span><i style="--c:var(${k[0]})"></i>${k[1]} ${Math.round(k[2])}</span>`).join("");
+  const cent = sum * EURO * 100, f = v => Math.round(v).toLocaleString("en"), year = total * 52 * many;
+  $("co").textContent = Math.round(sum * CO2_G) + " g"; $("eu").textContent = cent > 0 && cent < 1 ? "< 1 ct" : Math.round(cent) + " ct";
+  $("tip").textContent = !sum ? "Tip: nothing to save here. Nice!" : base.i >= base.t && base.i >= base.a ? "Tip: sketch first, then make only the final image." : base.a > base.t ? "Tip: send fewer and shorter API calls." : "Tip: put small questions into one prompt.";
+  $("save").textContent = x || y ? `${Math.round(sum)} → ${Math.round(total)} Wh. Look at the windows!` : "Switch one on.";
+  $("yk").textContent = f(year / 1000) + " kWh"; $("yc").textContent = f(year * CO2_G / 1000) + " kg"; $("ye").textContent = f(year * EURO) + " €";
+  document.querySelectorAll("#many button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === many));
 }
 function missions() {
-  let pts = 0;
-  MISSIONS.forEach((m, k) => { const d = isDone(k); if (d) pts += m.p;
-    $("m" + k).classList.toggle("done", d); $("m" + k).querySelector(".dot").textContent = d ? "✓" : "";
-    $("trees").querySelectorAll(".tree")[k].classList.toggle("on", d); $("trees").querySelectorAll(".spot")[k].classList.toggle("off", d); });
-  document.querySelectorAll("[data-s]").forEach(x => x.checked = !!state.steps[x.dataset.s]);
-  $("pts").textContent = pts; $("pb").style.width = pts / 80 * 100 + "%";
-  const n = MISSIONS.find((m, k) => !isDone(k)); $("next").textContent = n ? "Next: " + n.n + "." : "All 4 trees are planted. Great!";
+  const d = MISSIONS.map((_, k) => isDone(k)), pts = MISSIONS.reduce((s, m, k) => s + (d[k] ? m.p : 0), 0);
+  d.forEach((x, k) => $("m" + k).classList.toggle("done", x)); document.querySelectorAll("[data-s]").forEach(x => x.checked = !!state.steps[x.dataset.s]);
+  $("pts").textContent = pts; $("cp").textContent = pts; document.querySelector(".chip.pt").setAttribute("aria-label", `${pts} points`); $("pb").style.width = pts / 80 * 100 + "%"; world.trees(d);
 }
-function open(k, on) { $("b" + k).hidden = !on; document.querySelector(`[data-open="${k}"]`).setAttribute("aria-expanded", on); }
+function pickTopic(k) { topic = k; const t = TOPICS[k]; world.topic(k); $("topic").innerHTML = `<div class="big">${t.b}</div><p style="margin-top:8px;font-size:18px">${t.l}</p><p class="do">${t.d}</p>`; document.querySelectorAll("[data-topic]").forEach((b, j) => b.setAttribute("aria-pressed", j === k)); }
+let back = null; const closePop = () => { $("pop").hidden = true; if (back) back.focus({preventScroll: true}); back = null; };
+function popTopic(k) { back = document.activeElement?.closest?.(".pin"); const t = TOPICS[k]; $("pop").hidden = true; void $("pop").offsetWidth; $("pop").innerHTML = `<div class="big" style="${t.b.length > 6 ? "font-size:24px" : ""}">${t.b}</div><div><h3>${t.k}</h3><p>${t.l}</p></div><button id="px" aria-label="Close">×</button>`; $("pop").hidden = false; }
 function drawQuiz() {
-  if (quiz.n === QUIZ.length) { $("quiz").innerHTML = `<p class="q">${quiz.ok} of ${QUIZ.length} right</p><p>${quiz.ok === QUIZ.length ? "Perfect. Now try a mission." : "The answers are in the text below."}</p><button class="btn sec" data-quiz="again">Play again</button>`; return; }
+  if (quiz.n === QUIZ.length) { $("quiz").innerHTML = `<div class="big">${quiz.ok} / ${QUIZ.length}</div><p style="margin-top:8px">${quiz.ok === QUIZ.length ? "Perfect!" : "Good try."}</p><button class="btn sec" data-quiz="again">Play again</button>`; return; }
   const [q, a, right, why] = QUIZ[quiz.n], done = quiz.pick !== null;
-  $("quiz").innerHTML = `<p class="soft">Question ${quiz.n + 1} of ${QUIZ.length}</p><p class="q">${q}</p><div class="ans">${a.map((x, k) => `<button data-a="${k}" ${done ? "disabled" : ""} class="${done && k === right ? "ok" : done && k === quiz.pick ? "no" : ""}">${x}${done && k === right ? " ✓" : done && k === quiz.pick ? " ✗" : ""}</button>`).join("")}</div>${done ? `<p><b>${quiz.pick === right ? "Right." : "Not quite."}</b> ${why}</p><button class="btn" data-quiz="next">${quiz.n + 1 < QUIZ.length ? "Next question" : "Show my score"}</button>` : ""}`;
+  $("quiz").innerHTML = `<p class="soft">Quiz ${quiz.n + 1} / ${QUIZ.length}</p><p class="q">${q}</p><div class="ans">${a.map((x, k) => `<button data-a="${k}" ${done ? "disabled" : ""} class="${done && k === right ? "ok" : done && k === quiz.pick ? "no" : ""}">${x}${done && k === right ? " ✓" : done && k === quiz.pick ? " ✗" : ""}</button>`).join("")}</div>${done ? `<p class="why"><b>${quiz.pick === right ? "Right." : "Not quite."}</b> ${why}</p><button class="btn" data-quiz="next">${quiz.n + 1 < QUIZ.length ? "Next" : "My score"}</button>` : ""}`;
 }
-function toast(text) { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), 2600); }
+function merge() { const q = [0, 1, 2].map(k => $("q" + k).value.trim()).filter(Boolean); $("qo").value = q.length ? `Please answer ${q.length === 1 ? "this question" : `these ${q.length} questions`} in one short answer:\n` + q.map((x, k) => `${k + 1}. ${x}`).join("\n") : "Your prompt appears here."; }
+function toast(t) { $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), 2600); }
+function setNight(x) { night = x; document.body.classList.toggle("night", x); world.night(x); $("sunicon").innerHTML = x ? '<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'; }
 function show(first) {
-  const h = location.hash.slice(1), id = PAGES.includes(h) ? h : "home";
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (id === "result" ? "check" : id) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  draw(); if (first !== true) { scrollTo(0, 0); document.querySelector(`#s-${id} h1`).focus({preventScroll: true}); }
+  const h = location.hash.slice(1); page = PAGES.includes(h) ? h : "home"; document.body.classList.remove(...PAGES); document.body.classList.add(page);
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "s-" + page)); $("dock").style.setProperty("--n", PAGES.indexOf(page)); $("pop").hidden = true;
+  document.querySelectorAll(".dock a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  world.face(); draw(); scrollTo(0, 0); if (first !== true) document.querySelector(`#s-${page} h1`).focus({preventScroll: true});
 }
+function change(id, v) { const d = DIALS.find(d => d.id === id), old = state[id]; state[id] = Math.max(0, Math.min(d.max, v)); if (state[id] > old) world.drop(id, Math.ceil((state[id] - old) / d.step)); draw(); save(); }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.go) location.hash = d.go;
-  if (d.p) { state.t = PRESETS[d.p][1]; state.i = PRESETS[d.p][2]; draw(); save(); }
+  if (d.d) change(d.d, state[d.d] + d.v * DIALS.find(x => x.id === d.d).step);
+  if (d.p) DIALS.forEach((x, k) => change(x.id, PRESETS[d.p][k + 1]));
   if (d.n) { many = +d.n; draw(); }
-  if (d.open) open(d.open, $("b" + d.open).hidden);
-  if (d.a) { quiz.pick = +d.a; if (quiz.pick === QUIZ[quiz.n][2]) quiz.ok++; drawQuiz(); $("quiz").querySelector("[data-quiz]").focus(); }
-  if (d.quiz) { quiz = d.quiz === "again" ? {n: 0, pick: null, ok: 0} : {...quiz, n: quiz.n + 1, pick: null}; drawQuiz(); $("quiz").querySelector("button").focus(); }
-  if (b.id === "copy") { $("qo").select(); navigator.clipboard?.writeText($("qo").value).then(() => toast("Copied"), () => toast("Press Ctrl+C to copy")) ?? toast("Press Ctrl+C to copy"); }
-  if (b.id === "reset") { state = fresh(); $("w1").checked = $("w2").checked = false; save(); missions(); draw(); toast("Everything is reset"); }
+  if (d.topic) pickTopic(+d.topic); if (d.pin) popTopic(+d.pin); if (b.id === "px") closePop(); if (b.id === "pause") { const x = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", x); world.pause(x); b.innerHTML = svg(x ? '<path d="M8 5l11 7-11 7z"/>' : '<path d="M8 5v14M16 5v14"/>'); }
+  if (d.a) { quiz.pick = +d.a; if (quiz.pick === QUIZ[quiz.n][2]) quiz.ok++; drawQuiz(); $("quiz").querySelector("[data-quiz]").focus({preventScroll: true}); }
+  if (d.quiz) { quiz = d.quiz === "again" ? {n: 0, pick: null, ok: 0} : {...quiz, n: quiz.n + 1, pick: null}; drawQuiz(); $("quiz").querySelector("button").focus({preventScroll: true}); }
+  if (b.id === "sun") setNight(!night); if (b.id === "try") $("tool").showModal(); if (b.id === "close") $("tool").close();
+  if (b.id === "copy") { $("qo").select(); const p = navigator.clipboard?.writeText($("qo").value); if (p) p.then(() => b.textContent = "Copied ✓", () => b.textContent = "Press Ctrl+C"); else b.textContent = "Press Ctrl+C"; }
+  if (b.id === "reset") { state = fresh(); $("w1").checked = $("w2").checked = false; save(); missions(); draw(); toast("Your data is deleted"); }
 });
-document.addEventListener("change", e => {
-  const s = e.target.dataset.s; if (!s) return;
-  const k = +s.split("-")[0], before = isDone(k); state.steps[s] = e.target.checked; save(); missions();
-  if (!before && isDone(k)) toast(`+${MISSIONS[k].p} points. A new tree grows on the campus.`);
-});
-$("t").oninput = $("i").oninput = e => { state[e.target.id] = +e.target.value; draw(); save(); };
-$("w1").onchange = $("w2").onchange = draw; [0, 1, 2].forEach(k => $("q" + k).oninput = merge);
-addEventListener("hashchange", show);
-merge(); missions(); drawQuiz(); open(0, true); show(true);
+document.addEventListener("change", e => { const s = e.target.dataset.s; if (!s) return; const k = +s.split("-")[0], was = isDone(k); state.steps[s] = e.target.checked; save(); missions(); if (!was && isDone(k)) toast(`+${MISSIONS[k].p} points. New tree!`); });
+DIALS.forEach(d => $(d.id).oninput = e => change(d.id, +e.target.value)); $("w1").onchange = $("w2").onchange = draw; [0, 1, 2].forEach(k => $("q" + k).oninput = () => { merge(); $("copy").textContent = "Copy"; });
+document.querySelectorAll(".mis .card").forEach(c => { c.onpointermove = e => { if (still || e.pointerType === "touch") return; const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg"); c.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 10 + "deg"); }; c.onpointerleave = () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }; });
+addEventListener("hashchange", show); addEventListener("keydown", e => { if (e.key === "Escape" && !$("pop").hidden) closePop(); });
+/* day or night: from the clock of the computer. ?time=12 shows a fixed hour */
+const hour = parseFloat(new URLSearchParams(location.search).get("time")), h0 = isNaN(hour) ? new Date().getHours() : hour; setNight(h0 < 7 || h0 >= 18);
+merge(); missions(); drawQuiz(); pickTopic(1); show(true);
 </script>
 </body>
 </html>

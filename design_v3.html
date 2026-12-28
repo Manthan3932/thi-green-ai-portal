@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THI Green AI Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--blue:#003A70;--night:#002B55;--wall:#0F5596;--wall2:#0A4680;--off:#073A6B;--text-w:#FFC72C;--img-w:#FF8A5B;--tree:#35A862;--ground:#0E4D3A;--ink:#12263A;--soft:#4E6072;--line:#D3DCE5;--bg:#F2F2F2;--good:#17693A;--good-bg:#DDF1E4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,Roboto,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,.num{font-family:Inter,"Segoe UI",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,3.6vw,46px);font-weight:700;color:var(--blue);text-wrap:balance}h1:focus{outline:0}
+h2{font-size:22px;font-weight:600;margin:30px 0 10px}h3{font-size:18px;font-weight:600}
+p{margin:10px 0}.soft{color:var(--soft);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--img-w);outline-offset:3px}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+/* campus picture */
+.campus{position:sticky;top:0;height:100vh;background:var(--night);color:#fff;overflow:hidden}
+.campus svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{position:absolute;z-index:1;top:0;left:0;right:0;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.cap b{font:700 18px Inter,sans-serif;display:block}.cap small{font-size:13px;color:#C9DBEC}
+.live{text-align:right}.live .num{font-size:44px;font-weight:700;white-space:nowrap}.live .num small{font-size:20px;color:#fff}
+.key{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:14px 28px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#fff}
+.key i{display:inline-block;width:11px;height:13px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.w{fill:var(--off);transition:fill .45s}.w.t{fill:var(--text-w)}.w.i{fill:var(--img-w)}
+.tree{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.tree.on{transform:scale(1)}
+.spot{fill:none;stroke:#7FB79C;stroke-width:2;stroke-dasharray:5 5;transition:opacity .3s}.spot.off{opacity:0}
+/* panel */
+.panel{padding:28px clamp(20px,4vw,60px) 56px;max-width:720px;width:100%}
+nav{display:flex;gap:4px;margin:0 0 38px -12px}
+nav a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:22px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--bg)}nav a[aria-current]{background:var(--blue);color:#fff}
+nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{display:none}section.on{display:block;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.btn{min-height:52px;padding:0 26px;border:2px solid var(--blue);border-radius:26px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:#00508F;border-color:#00508F}.btn.sec{background:#fff;color:var(--blue)}.btn.sec:hover{background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.how{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.how li{border-bottom:1px solid var(--line)}
+.how button{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer}
+.how button:hover h3{text-decoration:underline}.how svg{width:44px;height:44px}.how p{margin:2px 0 0;color:var(--soft);font-size:15px}.how span{color:var(--blue);font-weight:700}
+/* check */
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.pre button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:#fff;font-weight:600;cursor:pointer}.pre button:hover{border-color:var(--blue)}.pre button[aria-pressed=true]{border-color:var(--blue);background:#E4EEF7;color:var(--blue)}
+label.sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:24px}label.sl output{font:700 30px Inter,sans-serif;color:var(--blue)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat #DDE4EB}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#DDE4EB}input[type=range]::-moz-range-progress{height:12px;border-radius:6px;background:var(--c)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+/* result */
+.big{font-size:clamp(64px,8vw,96px);font-weight:700;color:var(--blue)}.big small{font-size:.4em}
+.phones{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 6px}.phones i{width:17px;height:29px;border:2px solid var(--blue);border-radius:4px;background:linear-gradient(to top,var(--tree) var(--f),#fff var(--f))}
+.split{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:20px;background:var(--bg)}.split div{transition:width .4s;overflow:hidden;white-space:nowrap}.split #tb{background:var(--text-w)}.split #ib{background:var(--img-w)}
+.legend{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-top:6px}
+.tip{background:var(--good-bg);color:#0D4726;padding:18px 20px;border-radius:12px;margin-top:22px}.tip h3{color:var(--good)}.tip p{margin:4px 0 0}
+.sw{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:15px;background:#8797A6;position:relative;cursor:pointer;margin:0;transition:background .2s}.sw input::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .2s}.sw input:checked{background:var(--good)}.sw input:checked::after{left:25px}
+.save{font:600 20px/1.3 Inter,sans-serif;color:var(--good);min-height:27px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 6px}.facts div{font-size:15px;color:var(--soft)}.facts b{display:block;font:700 30px/1.1 Inter,sans-serif;color:var(--blue);white-space:nowrap}
+/* missions */
+.prog{display:flex;align-items:center;gap:14px;margin:18px 0 22px}.prog div{flex:1;height:12px;border-radius:6px;background:#DDE4EB;overflow:hidden}.prog i{display:block;height:100%;background:var(--tree);transition:width .5s}.prog b{font:700 20px Inter,sans-serif;white-space:nowrap}
+.mis{border-top:1px solid var(--line)}.mis:last-child{border-bottom:1px solid var(--line)}
+.mis>button{display:flex;width:100%;gap:14px;align-items:center;min-height:72px;border:0;background:none;text-align:left;padding:10px 0;cursor:pointer}.mis>button:hover h3{text-decoration:underline}
+.mis>button>span:nth-child(2){flex:1}.mis small{font-size:14px;color:var(--soft);display:block}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px dashed #7C8E9F;display:grid;place-items:center;color:#fff;font-weight:700}.mis.done .dot{background:var(--good);border:2px solid var(--good)}
+.pts{background:var(--text-w);color:#2b2000;font-weight:700;border-radius:14px;padding:3px 11px;font-size:14px;white-space:nowrap}
+.body{padding:0 0 20px 48px}.body[hidden]{display:none}
+.step{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.step input{width:22px;height:22px;accent-color:var(--good);flex:none;margin:0}
+.tool{background:var(--bg);border-radius:12px;padding:16px;margin-top:10px}.tool input,.tool textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #8797A6;border-radius:8px;background:#fff;margin-bottom:8px;font-size:16px}.tool textarea{min-height:118px;resize:vertical;display:block}
+/* learn */
+.q{font:600 22px/1.25 Inter,sans-serif}.ans{display:grid;gap:8px;margin:14px 0}.ans button{min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;cursor:pointer}.ans button:hover:enabled{border-color:var(--blue)}.ans .ok{background:var(--good-bg);border-color:var(--good)}.ans .no{background:#FFE9E1;border-color:#B5451C}.ans button:disabled{cursor:default}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700 20px Inter,sans-serif;color:var(--blue);white-space:nowrap}dd{margin:0}a{color:#00508F}ol{padding-left:22px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140px);background:var(--good);color:#fff;font-weight:600;padding:13px 22px;border-radius:26px;transition:transform .35s;z-index:9;width:max-content;max-width:90vw;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:860px){.app{display:block}.campus{position:relative;height:292px}.campus svg{top:48px;height:calc(100% - 48px)}.cap{padding:12px 18px}.cap b{font-size:17px;white-space:nowrap}.live .num{font-size:32px}.live .num small{font-size:16px}.key{padding:0 18px 9px;font-size:13px;gap:0;justify-content:space-between}
+.panel{padding:24px 20px 110px}.how button{gap:12px}nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;gap:0;background:#fff;border-top:1px solid var(--line)}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:62px;border-radius:0;font-size:13px;padding:0}nav a[aria-current]{background:#fff;color:var(--blue);box-shadow:inset 0 4px var(--blue)}#toast{bottom:78px}.body{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* theme: THI blue, white cards with thin borders, 8 px corners */
+:root{--blue:#003A70;--sky:#0068BF;--night:#003A70;--line:#C3CAD1;--bg:#F1F3F5;--soft:#56616C;--wall:#14609F}
+body{color:#26323D}h1{font-size:clamp(26px,2.7vw,34px);font-weight:600;line-height:1.2}h2{font-size:19px;color:var(--blue)}h3{font-size:16.5px;color:var(--blue)}
+.panel{padding:0 0 56px;max-width:none;background:#fff}main,nav{max-width:680px}
+nav{margin:16px 28px;padding:4px;gap:4px;background:#EAEDF0;border-radius:8px}nav a{flex:1;justify-content:center;border-radius:6px;font-weight:500}nav a:hover{background:#DDE3E8}
+.top{background:var(--blue);color:#fff;margin:0 -28px 22px;padding:22px 28px}.top h1{color:#fff}.top p{margin:6px 0 0;color:#DCE8F3}
+section{padding:0 28px}main{max-width:none}section>*:not(.top){max-width:640px}
+.btn{border-radius:8px;border-width:1px;font-weight:600}.btn:hover{background:#002B55;border-color:#002B55}.btn.sec{color:var(--sky);border-color:var(--sky)}.btn.sec:hover{background:#EAF4FC}
+#s-home>.row .btn,#s-check .row .btn{width:100%}
+.how{border:0;display:grid;gap:10px;margin-top:12px}.how li{border:1px solid var(--line);border-radius:8px}.how li:hover{border-color:var(--sky);background:#F3F9FE}.how button{padding:14px 16px}.how button:hover h3,.mis>button:hover h3{text-decoration:none}.how svg{border-radius:50%}.how span{color:var(--sky)}
+.pre button{border-width:1px;font-weight:500}.pre button:hover{border-color:var(--sky)}.pre button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+label.sl{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:14px 16px 0;margin-top:16px}label.sl output{font-size:26px}input[type=range]{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:4px 16px 10px;height:58px}
+.ring{width:210px;height:210px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--text-w) var(--a),var(--img-w) 0)}.ring.zero{background:#E3E7EB}.ring>div{width:172px;height:172px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}.ring .num{font-size:38px;font-weight:600;color:var(--blue)}.ring small{color:var(--soft);font-size:15px}
+.phones{justify-content:center}#cmp{text-align:center}.legend{justify-content:center;gap:26px;font-weight:500}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.facts div{border:1px solid var(--line);border-radius:8px;padding:13px 14px;font-size:14px}.facts b{font-size:22px;font-weight:600;margin-bottom:3px}
+.tip{background:#EAF7EF;border:1px solid #9CD3B0;border-radius:8px}
+.sw{background:var(--bg);border:0;border-radius:8px;padding:12px 16px;margin-bottom:8px}.sw b{font-weight:500}.save{font-size:17px}
+.prog b{font-size:17px;font-weight:600}#list{display:grid;gap:10px}.mis,.mis:last-child{border:1px solid var(--line);border-radius:8px;padding:0 16px}.mis.done{border-color:#7CC79A;background:#F2FAF5}
+.pts{background:#E6F2FB;color:#00508F;font-weight:600}.body{padding-left:0}.tool{border-radius:8px}.tool input,.tool textarea{border-color:var(--line)}
+.q{font-size:19px}.ans button{border-width:1px;border-radius:8px;font-weight:500}.ans button:hover:enabled{border-color:var(--sky);background:#F3F9FE}a{color:var(--sky)}nav a[aria-current]{color:#fff}dt{font-size:17px}
+@media(max-width:860px){.panel{padding:0 0 100px}section{padding:0 18px}.top{margin:0 -18px 18px;padding:18px}nav{margin:0;padding:0;gap:0;max-width:none;background:#fff;border-radius:0}nav a{border-radius:0}nav a[aria-current]{color:var(--blue)}.top{border-top:1px solid #2C659A}.facts{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}.facts b{font-size:19px}}
+/* life on the campus */.w{rx:1.5px}#sign{filter:drop-shadow(0 0 5px #9FD4FF99)}
+@keyframes blink{0%,55%,100%{opacity:1}60%,95%{opacity:.15}}@keyframes glow{0%,100%{opacity:0}50%{opacity:.35}}@keyframes twinkle{50%{opacity:.15}}@keyframes flick{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.35}}
+@keyframes drive{from{transform:translateX(-1000px)}to{transform:translateX(1500px)}}@keyframes walk{from{transform:translateX(1250px)}to{transform:translateX(-750px)}}@keyframes bob{50%{transform:translateY(-2px)}}@keyframes sway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+#lamp{animation:blink 1.8s infinite}#halo{animation:glow 1.8s infinite}#stars circle{animation:twinkle 4s infinite;animation-delay:var(--d)}
+.w.live{animation:flick 5s infinite;animation-delay:var(--d)}.tree.on{animation:sway 5s ease-in-out infinite}
+#bus{animation:drive 22s linear infinite}#walker{animation:walk 60s linear infinite}#walker g{animation:bob .6s infinite}
+.campus{background:linear-gradient(var(--top,#003A70),var(--low,#0B4F8A))}#stars{transition:opacity .3s}
+#play{margin-top:8px;min-height:36px;padding:0 13px;border:1px solid #fff9;border-radius:18px;background:#00254A66;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}#play:hover{background:#00254ACC}
+@keyframes drift{from{transform:translateX(-800px)}to{transform:translateX(1400px)}}#clouds{transition:opacity .3s}#clouds g{animation:drift var(--s) linear infinite;animation-delay:var(--d)}
+@keyframes fly{0%{transform:translate(-900px,60px)}45%,100%{transform:translate(1500px,-60px)}}#plane{animation:fly 48s linear infinite -4s}#plane circle{animation:blink 1.1s infinite}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="campus">
+  <div class="cap"><div><b>THI Green AI Portal</b><small>Student concept</small><br><button id="play" aria-label="Play one day and night"></button></div><div class="live"><div class="num"><span id="live"></span> <small>Wh</small></div><small id="lw"></small></div></div>
+  <svg viewBox="0 0 600 590" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Simple drawing of a campus, based on the THI buildings: a glass bridge, a concrete lecture hall, a glass building and a blue tower with the letters THI. The sky follows the time of day, with sun, moon and clouds. Every lit window stands for 5 watt hours. Every finished mission plants a tree.">
+    <g fill="#fff" opacity=".75" id="stars"></g>
+    <g id="sun"><circle r="62" fill="#FFE08A" opacity=".25"/><circle r="36" fill="#FFD34D"/></g><g id="moon"><circle r="27" fill="#F4F1DE"/><circle cx="-8" cy="-7" r="5" fill="#D9D5BC"/><circle cx="9" cy="6" r="7" fill="#D9D5BC"/><circle cx="-6" cy="12" r="3" fill="#D9D5BC"/></g>
+    <g id="clouds" fill="#fff"><g style="--s:110s;--d:-44s"><path transform="translate(0 120) scale(1.15)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:150s;--d:-55s"><path transform="translate(0 190) scale(0.8)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:130s;--d:-72s"><path transform="translate(0 132) scale(0.75)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g><g style="--s:170s;--d:-122s"><path transform="translate(0 172) scale(1)" d="M14 44a15 15 0 0 1 1-30 24 24 0 0 1 44-7 19 19 0 0 1 32 11 13 13 0 0 1 2 26z"/></g></g>
+    <g id="plane"><path d="M0 60h54q14 1 18 8-4 5-18 5H8L-4 50h8z" fill="#fff"/><path d="M26 66h16L24 86h-8z" fill="#C9DBEC"/><path d="M14 64h4v3h-4zM22 64h4v3h-4zM30 64h4v3h-4zM38 64h4v3h-4zM46 64h4v3h-4z" fill="#0A4680"/><circle cx="20" cy="86" r="3" fill="#FF5A4A"/></g>
+    <rect x="-3000" y="452" width="6600" height="900" fill="#14603F"/><rect x="-3000" y="500" width="6600" height="12" fill="#2F6E58"/>
+    <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1D6AAE"/><stop offset="1" stop-color="#0B3E70"/></linearGradient><linearGradient id="tw2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A78D1"/><stop offset="1" stop-color="#00508F"/></linearGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs>
+    <path d="M322 452V186L592 154V452z" fill="url(#gl)"/><path d="M400 178L500 166 360 398H322V310zM540 161L592 155V190L470 398H398z" fill="#fff" opacity=".07"/><path d="M330 196H590M330 226H590M330 256H590M330 286H590M330 316H590M330 346H590M330 376H590" stroke="#A9C4DB" stroke-width="2"/>
+    <path d="M322 182L604 149V161L322 195z" fill="#E3EBF2"/><g fill="#12385C" stroke="#8FB4D6" stroke-width="1.5"><path d="M352 176.5l8 -17 30 -3.5 -8 17z"/><path d="M396 171.4l8 -17 30 -3.5 -8 17z"/><path d="M440 166.3l8 -17 30 -3.5 -8 17z"/><path d="M484 161.2l8 -17 30 -3.5 -8 17z"/><path d="M528 156.1l8 -17 30 -3.5 -8 17z"/></g>
+    <rect x="322" y="396" width="270" height="10" fill="#E3EBF2"/><rect x="330" y="406" width="256" height="46" fill="#D9EEFB"/><path d="M396 406V452M428 406V452M460 406V452M492 406V452M524 406V452M556 406V452M588 406V452" stroke="#1D5C96" stroke-width="3"/><rect x="330" y="406" width="66" height="46" fill="#A9713F"/><path d="M336 408V452M343 408V452M350 408V452M357 408V452M364 408V452M371 408V452M378 408V452M385 408V452" stroke="#D09A66" stroke-width="3"/>
+    <rect x="452" y="416" width="52" height="36" fill="#FFF2C9"/><path d="M478 416V452M452 416h52" stroke="#1D5C96" stroke-width="3"/><rect x="442" y="408" width="72" height="7" fill="#0068BF"/>
+    <g transform="translate(6 0) scale(.86 1)"><path d="M118 452V384L166 356L206 372V452z" fill="#9BA9B5"/><path d="M196 452L212 344L300 366V452z" fill="#B7C2CC"/><path d="M196 452L212 344L228 348L222 452z" fill="#7F8E9A"/><path d="M240 392h46v7h-46zM132 404h34v7h-34z" fill="#33475A"/><path d="M150 452v-8h10v-8h10v-8h10v-8h10v-8h10" fill="none" stroke="#61717F" stroke-width="4"/></g>
+    <path d="M28 330h50v122H28z" fill="#A9B6C1"/><path d="M64 330h14v122H64z" fill="#8494A1"/><path d="M25 332h56M25 344h56M25 356h56M25 368h56" stroke="#DCE4EA" stroke-width="5"/>
+    <path d="M96 300V452M14 300V452" stroke="#DCE4EA" stroke-width="5"/><g fill="#3DAE6B"><circle cx="14" cy="233" r="8"/><circle cx="28" cy="231" r="6"/><circle cx="42" cy="234" r="8"/><circle cx="56" cy="232" r="6"/><circle cx="70" cy="230" r="8"/><circle cx="84" cy="233" r="6"/><circle cx="98" cy="231" r="8"/><circle cx="112" cy="234" r="6"/><circle cx="126" cy="232" r="8"/><circle cx="140" cy="230" r="6"/><circle cx="154" cy="233" r="8"/><circle cx="168" cy="231" r="6"/><circle cx="182" cy="234" r="8"/><circle cx="196" cy="232" r="6"/><circle cx="210" cy="230" r="8"/><circle cx="224" cy="233" r="6"/><circle cx="238" cy="231" r="8"/><circle cx="252" cy="234" r="6"/></g>
+    <rect x="4" y="236" width="272" height="66" fill="url(#gl)"/><path d="M-2 237H276M-2 302H276" stroke="#E3EBF2" stroke-width="8"/><path d="M4 270H276" stroke="#A9C4DB" stroke-width="2"/>
+    <path d="M301 104V76" stroke="#E3EBF2" stroke-width="5"/><rect x="272" y="104" width="58" height="348" fill="url(#tw2)"/><rect x="318" y="104" width="12" height="348" fill="#00407A"/><rect x="267" y="98" width="68" height="9" fill="#E3EBF2"/>
+    <g id="sign" fill="#fff"><path d="M278 124h34v9h-12v31h-10v-31h-12z"/><path d="M279 180h10v15h12v-15h10v40h-10v-16h-12v16h-10z"/><path d="M290 236h10v40h-10z"/></g><path d="M284 300h24M284 324h24M284 348h24M284 372h24M284 396h24" stroke="#8CC4F0" stroke-width="7" opacity=".75"/><rect x="282" y="418" width="28" height="34" fill="#00305C"/>
+    <circle id="halo" cx="301" cy="74" r="17" fill="#FF6B4A"/><circle id="lamp" cx="301" cy="74" r="6" fill="#FF6B4A"/>
+    <g id="lights"><path d="M116 428L92 482H140zM536 428L512 482H560z" fill="url(#cone)"/><circle cx="116" cy="426" r="5" fill="#FFE9A8"/><circle cx="536" cy="426" r="5" fill="#FFE9A8"/></g><path d="M116 430V482M536 430V482" stroke="#C3CFD9" stroke-width="3"/>
+    <g id="win"></g>
+    <path d="M404 474c10 -14 20 -10 28 -4s18 4 28 -8M408 474v4M456 468v10" fill="none" stroke="#B98352" stroke-width="5"/>
+    <g id="trees"></g>
+    <g id="walker"><g><circle cx="0" cy="446" r="5" fill="#F2C9A5"/><path d="M-5 453h10v15h-10z" fill="#FF8A5B"/><path d="M-3 468v11M3 468v11" stroke="#DCE8F3" stroke-width="3"/></g></g>
+    <g id="bus"><rect x="0" y="468" width="86" height="32" rx="6" fill="#fff"/><rect x="0" y="488" width="86" height="6" fill="#35A862"/><path fill="#0A4680" d="M7 474h14v11H7zM25 474h14v11H25zM43 474h14v11H43zM62 474h18v11H62z"/><circle cx="19" cy="501" r="7" fill="#12263A"/><circle cx="67" cy="501" r="7" fill="#12263A"/><circle cx="19" cy="501" r="2.5" fill="#C3CAD1"/><circle cx="67" cy="501" r="2.5" fill="#C3CAD1"/><path d="M86 490l46 10v6l-46-9z" fill="#FFE9A8" opacity=".45"/></g>
+  </svg>
+  <div class="key"><span><i style="--c:var(--text-w)"></i>Text <b id="kt"></b></span><span><i style="--c:var(--img-w)"></i>Images <b id="ki"></b></span><span>1 window = 5 Wh</span></div>
+</div>
+<div class="panel">
+<nav aria-label="Main">
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg>Home</a>
+<a href="#check"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="currentColor"/></svg>Check</a>
+<a href="#missions"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-5 0-7-3-7-8 5 0 7 3 7 8zm0-2c0-4 2-6 7-6 0 5-2 7-7 7"/></svg>Missions</a>
+<a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zv14"/></svg>Learn</a>
+</nav>
+<main>
+<section id="s-home"><header class="top"><h1 tabindex="-1">Your AI use lights up the campus</h1><p>Every prompt and every AI image needs energy, but you never see it. Here you can. Check your week in 1 minute, without login.</p></header>
+  <div class="row"><button class="btn" data-go="check">Check my week</button></div>
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><button data-go="check"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#E4EEF7"/><path d="M9 16h26M9 29h26" stroke="#003A70" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="16" r="5.5" fill="#003A70"/><circle cx="28" cy="29" r="5.5" fill="#003A70"/></svg><div><h3>Move 2 sliders</h3><p>How many text prompts and images do you use?</p></div><span aria-hidden="true">→</span></button></li>
+    <li><button data-go="result"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#0A4680"/><path fill="#FFC72C" d="M9 9h11v11H9zM24 24h11v11H24z"/><path fill="#FF8A5B" d="M24 9h11v11H24z"/><path fill="#073A6B" d="M9 24h11v11H9z"/></svg><div><h3>Watch the windows</h3><p>More energy means more light in the building.</p></div><span aria-hidden="true">→</span></button></li>
+    <li><button data-go="missions"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#DDF1E4"/><path d="M22 36V22" stroke="#7A4B2A" stroke-width="4"/><circle cx="22" cy="17" r="10" fill="#35A862"/></svg><div><h3>Do a mission, get a tree</h3><p id="next"></p></div><span aria-hidden="true">→</span></button></li>
+  </ol>
+</section>
+<section id="s-check"><header class="top"><h1 tabindex="-1">What did you do with AI this week?</h1><p>Pick a week that looks like yours, or move the sliders. A rough guess is enough.</p></header>
+  <div class="pre" id="pre"></div>
+  <label class="sl" for="t">Text prompts per day <output id="to"></output></label><input id="t" type="range" min="0" max="100" value="20" style="--c:var(--text-w)">
+  <label class="sl" for="i">AI images per week <output id="io"></output></label><input id="i" type="range" min="0" max="50" value="10" style="--c:var(--img-w)">
+  <div class="row"><button class="btn" data-go="result">Show my result</button></div>
+</section>
+<section id="s-result"><header class="top"><h1 tabindex="-1">Your AI week</h1><p>What your AI use needs in one week.</p></header>
+  <div class="ring" id="ring"><div><span class="num"><span id="wh"></span> Wh</span><small>per week</small></div></div>
+  <div class="phones" id="ph" aria-hidden="true"></div><p id="cmp"></p>
+  <div class="legend"><span><i style="--c:var(--text-w)"></i>Text <b id="tw"></b></span><span><i style="--c:var(--img-w)"></i>Images <b id="iw"></b></span></div>
+  <div class="facts"><div><b id="co"></b>CO₂ per week</div><div><b id="eu"></b>electricity cost per week</div></div>
+  <div class="tip"><h3>Your best tip</h3><p id="tip"></p></div>
+  <h2>What if you change something?</h2>
+  <label class="sw"><input type="checkbox" id="w1" role="switch"><span><b>Put 3 small questions into one prompt</b></span></label>
+  <label class="sw"><input type="checkbox" id="w2" role="switch"><span><b>Make only half of the images</b></span></label>
+  <p class="save" id="save" aria-live="polite"></p>
+  <p class="soft">Rough estimate. One long prompt can need more energy than one short prompt.</p>
+  <h2>One week is small. What about the whole campus?</h2><p>If many students use AI like you, for one year:</p>
+  <div class="pre" id="many"><button data-n="100">100 students</button><button data-n="1000">1,000 students</button><button data-n="5000">5,000 students</button></div>
+  <div class="facts" aria-live="polite"><div><b id="yk"></b>electricity</div><div><b id="yc"></b>CO₂</div><div><b id="ye"></b>electricity cost</div></div>
+  <div class="row"><button class="btn" data-go="missions">Start a mission</button><button class="btn sec" data-go="learn">How is this calculated?</button></div>
+</section>
+<section id="s-missions"><header class="top"><h1 tabindex="-1">4 missions, 4 trees</h1><p>Open a mission and tick the steps. When all steps are done, a tree grows on the campus. Points are for good habits, not for using AI more.</p></header>
+  <div class="prog"><div><i id="pb"></i></div><b><span id="pts"></span> / 80 points</b></div>
+  <div id="list"></div><p class="soft">The trees are only in this picture, not real ones.</p>
+</section>
+<section id="s-learn"><header class="top"><h1 tabindex="-1">Do you know your AI?</h1><p>A small quiz, the sources and some tips.</p></header>
+  <div id="quiz" aria-live="polite" style="margin-top:22px"></div>
+  <h2>Where the numbers come from</h2>
+  <dl><dt>0.24 Wh</dt><dd>One text prompt. Typical (median) Gemini text prompt, <a href="https://arxiv.org/abs/2508.15734">Google, 2025</a>.</dd><dt>2.9 Wh</dt><dd>One image. Average of the tested open image models, <a href="https://arxiv.org/abs/2311.16863">Luccioni et al., 2023</a>.</dd><dt>344 g</dt><dd>CO₂ for 1 kWh of electricity in Germany, estimate for 2025, <a href="https://www.umweltbundesamt.de/themen/co2-emissionen-pro-kilowattstunde-strom-2025-nur">Umweltbundesamt</a>. Many AI servers are in other countries, so the real number can be different.</dd><dt>37 ct</dt><dd>Average price for 1 kWh in German homes in 2026, <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a>. The AI company pays another price.</dd><dt>15 Wh</dt><dd>One phone charge. Our own assumption.</dd></dl>
+  <p class="soft">These numbers are rough. Every model is different, new models can be better, and long answers need more than short ones.</p>
+  <h2>Save money too</h2><ul><li>Start with a small or free model. Use a big one only for hard tasks.</li><li>If you use an API, you pay for every token. Short prompts and short answers cost less.</li><li>Before you pay for a plan, check if you really use it every week.</li></ul>
+  <h2>Before you ask an AI</h2><ol><li>Do I need AI for this?</li><li>Can I put my questions into one prompt?</li><li>Do I really need an image?</li><li>Is there private data in my prompt? Then take it out.</li><li>Did I check the answer?</li></ol>
+  <div class="row"><button class="btn sec" id="reset">Delete my data and start again</button></div>
+</section>
+</main></div></div>
+<div id="toast" role="status"></div>
+<script>
+const TEXT_WH = 0.24, IMAGE_WH = 2.9, PHONE_WH = 15, WINDOW_WH = 5, CO2_G = 0.344, EURO = 0.37 / 1000; // per Wh
+const PAGES = ["home", "check", "result", "missions", "learn"];
+const PRESETS = [["A few questions", 5, 0], ["Term paper week", 20, 10], ["Making posters", 10, 30]];
+const MISSIONS = [
+  {n: "One good prompt", d: "Put 3 small questions into one prompt.", p: 20, s: ["I collected my questions first", "I sent them in one prompt"]},
+  {n: "Day without AI images", d: "Use a sketch or a free photo.", p: 30, s: ["I made a sketch or found a free photo", "I made no AI image today"]},
+  {n: "Think first", d: "Write down 3 own ideas before you ask AI.", p: 20, s: ["I wrote down 3 own ideas", "Only then I asked the AI"]},
+  {n: "Fact check", d: "Check one AI answer with a real source.", p: 10, s: ["I picked one fact from an AI answer", "I found it in a real source, or I didn't use it"]}];
+const QUIZ = [
+  ["What needs more energy?", ["One text prompt", "One AI image", "Both the same"], 1, "With our numbers one image needs about 12 times more than one text prompt."],
+  ["How many text prompts are about one phone charge?", ["About 6", "About 60", "About 6000"], 1, "15 Wh divided by 0.24 Wh is about 62 prompts. One prompt is small, but many prompts count."],
+  ["You have 3 small questions. What is a good idea?", ["3 chats at the same time", "Put them into one prompt", "Ask each question twice"], 1, "One prompt is often enough. You also get answers that fit together."]];
+const $ = id => document.getElementById(id), fresh = () => ({t: 20, i: 10, steps: {}});
+let state = fresh(), quiz = {n: 0, pick: null, ok: 0}, many = 1000, timer;
+try { state = {...state, ...JSON.parse(localStorage.getItem("greenai"))}; } catch (e) {}
+const save = () => { try { localStorage.setItem("greenai", JSON.stringify(state)); } catch (e) {} };
+const isDone = k => MISSIONS[k].s.every((_, j) => state.steps[k + "-" + j]);
+
+/* picture: 64 windows, 4 trees */
+let w = [];
+for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) w.push([338 + c * 30.5, 204 + r * 30, 24, 18]);
+for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) w.push([14 + c * 32, 246 + r * 29, 24, 18]);
+$("win").innerHTML = w.map(a => `<rect class="w" x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}"/>`).join("");
+[...$("win").children].forEach((e, k) => e.style.setProperty("--d", -(k * 13 % 50) / 10 + "s"));
+const order = [...$("win").children].map((e, k) => [e, (k * 37 + 11) % 64]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+$("trees").innerHTML = [[38, 482], [264, 488], [474, 488], [562, 482]].map(([x, y]) => `<ellipse class="spot" cx="${x}" cy="${y}" rx="20" ry="7"/><g class="tree"><rect x="${x - 4}" y="${y - 48}" width="8" height="48" fill="#8A5A36"/><circle cx="${x - 14}" cy="${y - 58}" r="20" fill="#2B8F52"/><circle cx="${x + 14}" cy="${y - 60}" r="20" fill="#35A862"/><circle cx="${x}" cy="${y - 80}" r="23" fill="#4CC07A"/></g>`).join("");
+$("stars").innerHTML = Array.from({length: 46}, (_, k) => `<circle cx="${(k * 173) % 1500 - 450}" cy="${(k * 97) % 330 - 210}" r="${k % 3 ? 1.3 : 2}" style="--d:${-(k * 7 % 40) / 10}s"/>`).join("");
+
+function draw() {
+  const base = {t: state.t * 7 * TEXT_WH, i: state.i * IMAGE_WH}, sum = base.t + base.i;
+  const what = location.hash === "#result", a = what && $("w1").checked, b = what && $("w2").checked;
+  const now = {t: a ? base.t / 3 : base.t, i: b ? base.i / 2 : base.i}, total = now.t + now.i;
+  const lit = Math.round(total / WINDOW_WH), img = Math.round(now.i / WINDOW_WH);
+  order.forEach((e, k) => e.setAttribute("class", "w" + (k < img ? " i" : k < lit ? " t" : "") + (k < lit && k % 4 === 1 ? " live" : "")));
+  $("live").textContent = Math.round(total); $("lw").textContent = `${lit} of 64 windows lit`;
+  $("kt").textContent = Math.round(now.t) + " Wh"; $("ki").textContent = Math.round(now.i) + " Wh";
+  for (const [id, max] of [["t", 100], ["i", 50]]) { $(id).value = state[id]; $(id + "o").textContent = state[id]; $(id).style.setProperty("--p", state[id] / max * 100 + "%"); }
+  document.querySelectorAll("#pre button").forEach((x, k) => x.setAttribute("aria-pressed", PRESETS[k][1] === state.t && PRESETS[k][2] === state.i));
+  const ph = sum / PHONE_WH;
+  $("wh").textContent = Math.round(sum); $("cmp").textContent = `That is about ${ph.toFixed(1)} phone charges. This is a rough estimate.`;
+  $("ph").innerHTML = Array.from({length: Math.ceil(ph)}, (_, k) => `<i style="--f:${Math.min(1, ph - k) * 100}%"></i>`).join("");
+  $("tw").textContent = Math.round(base.t) + " Wh"; $("iw").textContent = Math.round(base.i) + " Wh";
+  $("ring").style.setProperty("--a", (sum ? base.t / sum * 100 : 0) + "%"); $("ring").classList.toggle("zero", !sum);
+  $("tip").textContent = sum === 0 ? "You don't use AI at the moment. Nothing to save here."
+    : base.i >= base.t ? "Images are your biggest part. Make a sketch first and generate only the final one."
+    : base.i > 0 && base.t < 3 * base.i ? "Text and images both count. Put small questions into one prompt."
+    : "Text is your biggest part. Put 3 small questions into one prompt.";
+  const cent = sum * EURO * 100, year = total * 52 * many, f = x => Math.round(x).toLocaleString("en");
+  $("co").textContent = Math.round(sum * CO2_G) + " g"; $("eu").textContent = cent > 0 && cent < 1 ? "under 1 cent" : Math.round(cent) + (Math.round(cent) === 1 ? " cent" : " cents");
+  $("yk").textContent = f(year / 1000) + " kWh"; $("yc").textContent = f(year * CO2_G / 1000) + " kg"; $("ye").textContent = f(year * EURO) + " €";
+  document.querySelectorAll("#many button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === many));
+  $("save").textContent = a || b ? `${Math.round(sum)} Wh becomes ${Math.round(total)} Wh. Look at the windows.` : "Switch something on and look at the windows.";
+}
+/* sky: follows the clock of the computer, index.html?time=12 shows a fixed hour */
+const fixed = parseFloat(new URLSearchParams(location.search).get("time")), DAY = [[0, 58, 112], [11, 79, 138], [70, 58, 110], [226, 132, 92], [24, 104, 170], [134, 196, 234]];
+let playing = 0;
+const clock = () => { if (!isNaN(fixed)) return fixed; const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+function sky(h) {
+  const now = new Date(), day = (now - new Date(now.getFullYear(), 0, 0)) / 864e5, half = 6 + 2.1 * Math.sin(2 * Math.PI * (day - 80) / 365), rise = 12.5 - half, set = 12.5 + half;
+  const light = Math.max(0, Math.min(1, Math.min(h - rise, set - h) / 1.6 + .5)), k = light < .5 ? 0 : 2, m = (light * 2) % 1 + (light === 1 ? 1 : 0);
+  const mix = j => "rgb(" + DAY[k + j].map((v, c) => Math.round(v + (DAY[k + 2 + j][c] - v) * m)).join() + ")";
+  document.querySelector(".campus").style.setProperty("--top", mix(0)); document.querySelector(".campus").style.setProperty("--low", mix(1));
+  $("stars").style.opacity = Math.max(0, .85 - light * 1.7);
+  $("clouds").style.opacity = .13 + light * .77;
+  $("lights").style.opacity = 1 - light;
+  const arc = (id, p) => $(id).setAttribute("transform", `translate(${p * 720 - 60} ${430 - Math.sin(Math.PI * Math.max(-.2, Math.min(1.2, p))) * 390})`);
+  arc("sun", (h - rise) / (set - rise)); arc("moon", ((h - set + 24) % 24) / (24 - set + rise));
+  $("sun").style.opacity = light > .05 ? 1 : 0; $("moon").style.opacity = light < .6 ? 1 : 0;
+}
+const label = () => { $("play").textContent = "▶ Day and night"; };
+$("play").onclick = () => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { playing = playing ? 0 : 1; sky(playing ? (clock() + 12) % 24 : clock()); return; }
+  if (playing) { cancelAnimationFrame(playing); playing = 0; sky(clock()); label(); return; }
+  const from = clock(), t0 = performance.now();
+  (function step(t) { const p = Math.min(1, Math.max(0, (t - t0) / 16000)), h = (from + p * 24) % 24; sky(h); $("play").textContent = "■ " + String(Math.floor(h)).padStart(2, "0") + ":00";
+    if (p < 1) playing = requestAnimationFrame(step); else { playing = 0; sky(clock()); label(); } })(t0);
+};
+label(); sky(clock()); setInterval(() => playing || sky(clock()), 60000);
+$("pre").innerHTML = PRESETS.map((p, k) => `<button data-p="${k}">${p[0]}</button>`).join("");
+$("list").innerHTML = MISSIONS.map((m, k) => `<div class="mis" id="m${k}"><button aria-expanded="false" aria-controls="b${k}" data-open="${k}"><span class="dot"></span><span><h3>${m.n}</h3><small>${m.d}</small></span><span class="pts">+${m.p}</span></button><div class="body" id="b${k}" hidden>
+${k ? "" : `<div class="tool"><h3>Try it here</h3><p class="soft">Write 2 or 3 small questions. We put them into one prompt.</p><input id="q0" aria-label="Question 1" placeholder="Question 1"><input id="q1" aria-label="Question 2" placeholder="Question 2"><input id="q2" aria-label="Question 3" placeholder="Question 3"><textarea id="qo" aria-label="Your one prompt" readonly></textarea><button class="btn sec" id="copy">Copy the prompt</button></div>`}
+${m.s.map((s, j) => `<label class="step"><input type="checkbox" data-s="${k}-${j}">${s}</label>`).join("")}</div></div>`).join("");
+function merge() {
+  const q = [0, 1, 2].map(k => $("q" + k).value.trim()).filter(Boolean);
+  $("qo").value = q.length ? `Please answer ${q.length === 1 ? "this question" : `these ${q.length} questions`} in one short answer:\n` + q.map((x, k) => `${k + 1}. ${x}`).join("\n") : "Your prompt appears here.";
+}
+function missions() {
+  let pts = 0;
+  MISSIONS.forEach((m, k) => { const d = isDone(k); if (d) pts += m.p;
+    $("m" + k).classList.toggle("done", d); $("m" + k).querySelector(".dot").textContent = d ? "✓" : "";
+    $("trees").querySelectorAll(".tree")[k].classList.toggle("on", d); $("trees").querySelectorAll(".spot")[k].classList.toggle("off", d); });
+  document.querySelectorAll("[data-s]").forEach(x => x.checked = !!state.steps[x.dataset.s]);
+  $("pts").textContent = pts; $("pb").style.width = pts / 80 * 100 + "%";
+  const n = MISSIONS.find((m, k) => !isDone(k)); $("next").textContent = n ? "Next: " + n.n + "." : "All 4 trees are planted. Great!";
+}
+function open(k, on) { $("b" + k).hidden = !on; document.querySelector(`[data-open="${k}"]`).setAttribute("aria-expanded", on); }
+function drawQuiz() {
+  if (quiz.n === QUIZ.length) { $("quiz").innerHTML = `<p class="q">${quiz.ok} of ${QUIZ.length} right</p><p>${quiz.ok === QUIZ.length ? "Perfect. Now try a mission." : "The answers are in the text below."}</p><button class="btn sec" data-quiz="again">Play again</button>`; return; }
+  const [q, a, right, why] = QUIZ[quiz.n], done = quiz.pick !== null;
+  $("quiz").innerHTML = `<p class="soft">Question ${quiz.n + 1} of ${QUIZ.length}</p><p class="q">${q}</p><div class="ans">${a.map((x, k) => `<button data-a="${k}" ${done ? "disabled" : ""} class="${done && k === right ? "ok" : done && k === quiz.pick ? "no" : ""}">${x}${done && k === right ? " ✓" : done && k === quiz.pick ? " ✗" : ""}</button>`).join("")}</div>${done ? `<p><b>${quiz.pick === right ? "Right." : "Not quite."}</b> ${why}</p><button class="btn" data-quiz="next">${quiz.n + 1 < QUIZ.length ? "Next question" : "Show my score"}</button>` : ""}`;
+}
+function toast(text) { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), 2600); }
+function show(first) {
+  const h = location.hash.slice(1), id = PAGES.includes(h) ? h : "home";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (id === "result" ? "check" : id) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  draw(); if (first !== true) { scrollTo(0, 0); document.querySelector(`#s-${id} h1`).focus({preventScroll: true}); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.go) location.hash = d.go;
+  if (d.p) { state.t = PRESETS[d.p][1]; state.i = PRESETS[d.p][2]; draw(); save(); }
+  if (d.n) { many = +d.n; draw(); }
+  if (d.open) open(d.open, $("b" + d.open).hidden);
+  if (d.a) { quiz.pick = +d.a; if (quiz.pick === QUIZ[quiz.n][2]) quiz.ok++; drawQuiz(); $("quiz").querySelector("[data-quiz]").focus(); }
+  if (d.quiz) { quiz = d.quiz === "again" ? {n: 0, pick: null, ok: 0} : {...quiz, n: quiz.n + 1, pick: null}; drawQuiz(); $("quiz").querySelector("button").focus(); }
+  if (b.id === "copy") { $("qo").select(); navigator.clipboard?.writeText($("qo").value).then(() => toast("Copied"), () => toast("Press Ctrl+C to copy")) ?? toast("Press Ctrl+C to copy"); }
+  if (b.id === "reset") { state = fresh(); $("w1").checked = $("w2").checked = false; save(); missions(); draw(); toast("Everything is reset"); }
+});
+document.addEventListener("change", e => {
+  const s = e.target.dataset.s; if (!s) return;
+  const k = +s.split("-")[0], before = isDone(k); state.steps[s] = e.target.checked; save(); missions();
+  if (!before && isDone(k)) toast(`+${MISSIONS[k].p} points. A new tree grows on the campus.`);
+});
+$("t").oninput = $("i").oninput = e => { state[e.target.id] = +e.target.value; draw(); save(); };
+$("w1").onchange = $("w2").onchange = draw; [0, 1, 2].forEach(k => $("q" + k).oninput = merge);
+addEventListener("hashchange", show);
+merge(); missions(); drawQuiz(); open(0, true); show(true);
+</script>
+</body>
+</html>
