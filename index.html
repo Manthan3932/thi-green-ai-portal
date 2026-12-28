@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THI Green AI Portal</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--blue:#003A70;--night:#002B55;--wall:#0F5596;--wall2:#0A4680;--off:#073A6B;--text-w:#FFC72C;--img-w:#FF8A5B;--tree:#35A862;--ground:#0E4D3A;--ink:#12263A;--soft:#4E6072;--line:#D3DCE5;--bg:#F2F2F2;--good:#17693A;--good-bg:#DDF1E4;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,Roboto,"Segoe UI",Arial,sans-serif}
-h1,h2,h3,.num{font-family:Outfit,Inter,"Segoe UI",sans-serif;line-height:1.1;margin:0}
+h1,h2,h3,.num{font-family:Inter,"Segoe UI",sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(30px,3.6vw,46px);font-weight:700;color:var(--blue);text-wrap:balance}h1:focus{outline:0}
 h2{font-size:22px;font-weight:600;margin:30px 0 10px}h3{font-size:18px;font-weight:600}
 p{margin:10px 0}.soft{color:var(--soft);font-size:14px}
@@ -20,7 +20,7 @@ button,input,textarea{font:inherit;color:inherit}
 .campus{position:sticky;top:0;height:100vh;background:var(--night);color:#fff;overflow:hidden}
 .campus svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cap{position:absolute;z-index:1;top:0;left:0;right:0;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.cap b{font:700 18px Outfit,sans-serif;display:block}.cap small{font-size:13px;color:#C9DBEC}
+.cap b{font:700 18px Inter,sans-serif;display:block}.cap small{font-size:13px;color:#C9DBEC}
 .live{text-align:right}.live .num{font-size:44px;font-weight:700;white-space:nowrap}.live .num small{font-size:20px;color:#fff}
 .key{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:14px 28px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#fff}
 .key i{display:inline-block;width:11px;height:13px;margin-right:6px;vertical-align:-1px;background:var(--c)}
@@ -44,7 +44,7 @@ section{display:none}section.on{display:block;animation:in .35s}@keyframes in{fr
 /* check */
 .pre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
 .pre button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:#fff;font-weight:600;cursor:pointer}.pre button:hover{border-color:var(--blue)}.pre button[aria-pressed=true]{border-color:var(--blue);background:#E4EEF7;color:var(--blue)}
-label.sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:24px}label.sl output{font:700 30px Outfit,sans-serif;color:var(--blue)}
+label.sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:24px}label.sl output{font:700 30px Inter,sans-serif;color:var(--blue)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat #DDE4EB}
 input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#DDE4EB}input[type=range]::-moz-range-progress{height:12px;border-radius:6px;background:var(--c)}
@@ -58,10 +58,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .tip{background:var(--good-bg);color:#0D4726;padding:18px 20px;border-radius:12px;margin-top:22px}.tip h3{color:var(--good)}.tip p{margin:4px 0 0}
 .sw{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
 .sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:15px;background:#8797A6;position:relative;cursor:pointer;margin:0;transition:background .2s}.sw input::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .2s}.sw input:checked{background:var(--good)}.sw input:checked::after{left:25px}
-.save{font:600 20px/1.3 Outfit,sans-serif;color:var(--good);min-height:27px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 6px}.facts div{font-size:15px;color:var(--soft)}.facts b{display:block;font:700 30px/1.1 Outfit,sans-serif;color:var(--blue);white-space:nowrap}
+.save{font:600 20px/1.3 Inter,sans-serif;color:var(--good);min-height:27px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 6px}.facts div{font-size:15px;color:var(--soft)}.facts b{display:block;font:700 30px/1.1 Inter,sans-serif;color:var(--blue);white-space:nowrap}
 /* missions */
-.prog{display:flex;align-items:center;gap:14px;margin:18px 0 22px}.prog div{flex:1;height:12px;border-radius:6px;background:#DDE4EB;overflow:hidden}.prog i{display:block;height:100%;background:var(--tree);transition:width .5s}.prog b{font:700 20px Outfit,sans-serif;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:14px;margin:18px 0 22px}.prog div{flex:1;height:12px;border-radius:6px;background:#DDE4EB;overflow:hidden}.prog i{display:block;height:100%;background:var(--tree);transition:width .5s}.prog b{font:700 20px Inter,sans-serif;white-space:nowrap}
 .mis{border-top:1px solid var(--line)}.mis:last-child{border-bottom:1px solid var(--line)}
 .mis>button{display:flex;width:100%;gap:14px;align-items:center;min-height:72px;border:0;background:none;text-align:left;padding:10px 0;cursor:pointer}.mis>button:hover h3{text-decoration:underline}
 .mis>button>span:nth-child(2){flex:1}.mis small{font-size:14px;color:var(--soft);display:block}
@@ -71,12 +71,33 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .step{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.step input{width:22px;height:22px;accent-color:var(--good);flex:none;margin:0}
 .tool{background:var(--bg);border-radius:12px;padding:16px;margin-top:10px}.tool input,.tool textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #8797A6;border-radius:8px;background:#fff;margin-bottom:8px;font-size:16px}.tool textarea{min-height:118px;resize:vertical;display:block}
 /* learn */
-.q{font:600 22px/1.25 Outfit,sans-serif}.ans{display:grid;gap:8px;margin:14px 0}.ans button{min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;cursor:pointer}.ans button:hover:enabled{border-color:var(--blue)}.ans .ok{background:var(--good-bg);border-color:var(--good)}.ans .no{background:#FFE9E1;border-color:#B5451C}.ans button:disabled{cursor:default}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700 20px Outfit,sans-serif;color:var(--blue);white-space:nowrap}dd{margin:0}a{color:#00508F}ol{padding-left:22px}
+.q{font:600 22px/1.25 Inter,sans-serif}.ans{display:grid;gap:8px;margin:14px 0}.ans button{min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;cursor:pointer}.ans button:hover:enabled{border-color:var(--blue)}.ans .ok{background:var(--good-bg);border-color:var(--good)}.ans .no{background:#FFE9E1;border-color:#B5451C}.ans button:disabled{cursor:default}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700 20px Inter,sans-serif;color:var(--blue);white-space:nowrap}dd{margin:0}a{color:#00508F}ol{padding-left:22px}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140px);background:var(--good);color:#fff;font-weight:600;padding:13px 22px;border-radius:26px;transition:transform .35s;z-index:9;width:max-content;max-width:90vw;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
 @media(max-width:860px){.app{display:block}.campus{position:relative;height:292px}.campus svg{top:48px;height:calc(100% - 48px)}.cap{padding:12px 18px}.cap b{font-size:17px;white-space:nowrap}.live .num{font-size:32px}.live .num small{font-size:16px}.key{padding:0 18px 9px;font-size:13px;gap:0;justify-content:space-between}
 .panel{padding:24px 20px 110px}.how button{gap:12px}nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;gap:0;background:#fff;border-top:1px solid var(--line)}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:62px;border-radius:0;font-size:13px;padding:0}nav a[aria-current]{background:#fff;color:var(--blue);box-shadow:inset 0 4px var(--blue)}#toast{bottom:78px}.body{padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* theme: THI blue, white cards with thin borders, 8 px corners */
+:root{--blue:#003A70;--sky:#0068BF;--night:#003A70;--line:#C3CAD1;--bg:#F1F3F5;--soft:#56616C;--wall:#14609F}
+body{color:#26323D}h1{font-size:clamp(26px,2.7vw,34px);font-weight:600;line-height:1.2}h2{font-size:19px;color:var(--blue)}h3{font-size:16.5px;color:var(--blue)}
+.panel{padding:0 0 56px;max-width:none;background:#fff}main,nav{max-width:680px}
+nav{margin:16px 28px;padding:4px;gap:4px;background:#EAEDF0;border-radius:8px}nav a{flex:1;justify-content:center;border-radius:6px;font-weight:500}nav a:hover{background:#DDE3E8}
+.top{background:var(--blue);color:#fff;margin:0 -28px 22px;padding:22px 28px}.top h1{color:#fff}.top p{margin:6px 0 0;color:#DCE8F3}
+section{padding:0 28px}main{max-width:none}section>*:not(.top){max-width:640px}
+.btn{border-radius:8px;border-width:1px;font-weight:600}.btn:hover{background:#002B55;border-color:#002B55}.btn.sec{color:var(--sky);border-color:var(--sky)}.btn.sec:hover{background:#EAF4FC}
+#s-home>.row .btn,#s-check .row .btn{width:100%}
+.how{border:0;display:grid;gap:10px;margin-top:12px}.how li{border:1px solid var(--line);border-radius:8px}.how li:hover{border-color:var(--sky);background:#F3F9FE}.how button{padding:14px 16px}.how button:hover h3,.mis>button:hover h3{text-decoration:none}.how svg{border-radius:50%}.how span{color:var(--sky)}
+.pre button{border-width:1px;font-weight:500}.pre button:hover{border-color:var(--sky)}.pre button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+label.sl{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:14px 16px 0;margin-top:16px}label.sl output{font-size:26px}input[type=range]{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:4px 16px 10px;height:58px}
+.ring{width:210px;height:210px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--text-w) var(--a),var(--img-w) 0)}.ring.zero{background:#E3E7EB}.ring>div{width:172px;height:172px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}.ring .num{font-size:38px;font-weight:600;color:var(--blue)}.ring small{color:var(--soft);font-size:15px}
+.phones{justify-content:center}#cmp{text-align:center}.legend{justify-content:center;gap:26px;font-weight:500}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.facts div{border:1px solid var(--line);border-radius:8px;padding:13px 14px;font-size:14px}.facts b{font-size:22px;font-weight:600;margin-bottom:3px}
+.tip{background:#EAF7EF;border:1px solid #9CD3B0;border-radius:8px}
+.sw{background:var(--bg);border:0;border-radius:8px;padding:12px 16px;margin-bottom:8px}.sw b{font-weight:500}.save{font-size:17px}
+.prog b{font-size:17px;font-weight:600}#list{display:grid;gap:10px}.mis,.mis:last-child{border:1px solid var(--line);border-radius:8px;padding:0 16px}.mis.done{border-color:#7CC79A;background:#F2FAF5}
+.pts{background:#E6F2FB;color:#00508F;font-weight:600}.body{padding-left:0}.tool{border-radius:8px}.tool input,.tool textarea{border-color:var(--line)}
+.q{font-size:19px}.ans button{border-width:1px;border-radius:8px;font-weight:500}.ans button:hover:enabled{border-color:var(--sky);background:#F3F9FE}a{color:var(--sky)}nav a[aria-current]{color:#fff}dt{font-size:17px}
+@media(max-width:860px){.panel{padding:0 0 100px}section{padding:0 18px}.top{margin:0 -18px 18px;padding:18px}nav{margin:0;padding:0;gap:0;max-width:none;background:#fff;border-radius:0}nav a{border-radius:0}nav a[aria-current]{color:var(--blue)}.top{border-top:1px solid #2C659A}.facts{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}.facts b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -85,7 +106,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700
   <div class="cap"><div><b>THI Green AI Portal</b><small>Student concept</small></div><div class="live"><div class="num"><span id="live"></span> <small>Wh</small></div><small id="lw"></small></div></div>
   <svg viewBox="0 0 600 590" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Campus at night. Every lit window stands for 5 watt hours. Every finished mission plants a tree.">
     <g fill="#fff" opacity=".75" id="stars"></g>
-    <rect x="-3000" y="452" width="6600" height="900" fill="#0E4D3A"/><rect x="-3000" y="500" width="6600" height="12" fill="#2F6E58"/>
+    <rect x="-3000" y="452" width="6600" height="900" fill="#14603F"/><rect x="-3000" y="500" width="6600" height="12" fill="#2F6E58"/>
     <rect x="86" y="142" width="172" height="310" fill="#0F5596"/><rect x="80" y="132" width="184" height="12" fill="#2C74B8"/>
     <rect x="264" y="262" width="256" height="190" fill="#0A4680"/><rect x="264" y="252" width="264" height="12" fill="#2C74B8"/>
     <rect x="360" y="414" width="64" height="38" fill="#BFE0F5"/><rect x="390" y="414" width="4" height="38" fill="#0A4680"/><rect x="344" y="404" width="96" height="10" fill="#2C74B8"/>
@@ -102,8 +123,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700
 <a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zv14"/></svg>Learn</a>
 </nav>
 <main>
-<section id="s-home"><h1 tabindex="-1">Your AI use lights up the campus</h1>
-  <p>Every prompt and every AI image needs energy, but you never see it. Here you can. Check your week in 1 minute, without login.</p>
+<section id="s-home"><header class="top"><h1 tabindex="-1">Your AI use lights up the campus</h1><p>Every prompt and every AI image needs energy, but you never see it. Here you can. Check your week in 1 minute, without login.</p></header>
   <div class="row"><button class="btn" data-go="check">Check my week</button></div>
   <h2>How it works</h2>
   <ol class="how">
@@ -112,17 +132,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700
     <li><button data-go="missions"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#DDF1E4"/><path d="M22 36V22" stroke="#7A4B2A" stroke-width="4"/><circle cx="22" cy="17" r="10" fill="#35A862"/></svg><div><h3>Do a mission, get a tree</h3><p id="next"></p></div><span aria-hidden="true">→</span></button></li>
   </ol>
 </section>
-<section id="s-check"><h1 tabindex="-1">What did you do with AI this week?</h1>
-  <p>Pick a week that looks like yours, or move the sliders. A rough guess is enough.</p>
+<section id="s-check"><header class="top"><h1 tabindex="-1">What did you do with AI this week?</h1><p>Pick a week that looks like yours, or move the sliders. A rough guess is enough.</p></header>
   <div class="pre" id="pre"></div>
   <label class="sl" for="t">Text prompts per day <output id="to"></output></label><input id="t" type="range" min="0" max="100" value="20" style="--c:var(--text-w)">
   <label class="sl" for="i">AI images per week <output id="io"></output></label><input id="i" type="range" min="0" max="50" value="10" style="--c:var(--img-w)">
   <div class="row"><button class="btn" data-go="result">Show my result</button></div>
 </section>
-<section id="s-result"><h1 tabindex="-1">Your AI week</h1>
-  <div class="num big"><span id="wh"></span> <small>Wh</small></div>
+<section id="s-result"><header class="top"><h1 tabindex="-1">Your AI week</h1><p>What your AI use needs in one week.</p></header>
+  <div class="ring" id="ring"><div><span class="num"><span id="wh"></span> Wh</span><small>per week</small></div></div>
   <div class="phones" id="ph" aria-hidden="true"></div><p id="cmp"></p>
-  <div class="split" aria-hidden="true"><div id="tb"></div><div id="ib"></div></div><div class="legend"><span>Text <b id="tw"></b></span><span>Images <b id="iw"></b></span></div>
+  <div class="legend"><span><i style="--c:var(--text-w)"></i>Text <b id="tw"></b></span><span><i style="--c:var(--img-w)"></i>Images <b id="iw"></b></span></div>
   <div class="facts"><div><b id="co"></b>CO₂ per week</div><div><b id="eu"></b>electricity cost per week</div></div>
   <div class="tip"><h3>Your best tip</h3><p id="tip"></p></div>
   <h2>What if you change something?</h2>
@@ -135,12 +154,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dt{font:700
   <div class="facts" aria-live="polite"><div><b id="yk"></b>electricity</div><div><b id="yc"></b>CO₂</div><div><b id="ye"></b>electricity cost</div></div>
   <div class="row"><button class="btn" data-go="missions">Start a mission</button><button class="btn sec" data-go="learn">How is this calculated?</button></div>
 </section>
-<section id="s-missions"><h1 tabindex="-1">4 missions, 4 trees</h1>
-  <p>Open a mission and tick the steps. When all steps are done, a tree grows on the campus. Points are for good habits, not for using AI more.</p>
+<section id="s-missions"><header class="top"><h1 tabindex="-1">4 missions, 4 trees</h1><p>Open a mission and tick the steps. When all steps are done, a tree grows on the campus. Points are for good habits, not for using AI more.</p></header>
   <div class="prog"><div><i id="pb"></i></div><b><span id="pts"></span> / 80 points</b></div>
   <div id="list"></div><p class="soft">The trees are only in this picture, not real ones.</p>
 </section>
-<section id="s-learn"><h1 tabindex="-1">Do you know your AI?</h1>
+<section id="s-learn"><header class="top"><h1 tabindex="-1">Do you know your AI?</h1><p>A small quiz, the sources and some tips.</p></header>
   <div id="quiz" aria-live="polite" style="margin-top:22px"></div>
   <h2>Where the numbers come from</h2>
   <dl><dt>0.24 Wh</dt><dd>One text prompt. Typical (median) Gemini text prompt, <a href="https://arxiv.org/abs/2508.15734">Google, 2025</a>.</dd><dt>2.9 Wh</dt><dd>One image. Average of the tested open image models, <a href="https://arxiv.org/abs/2311.16863">Luccioni et al., 2023</a>.</dd><dt>344 g</dt><dd>CO₂ for 1 kWh of electricity in Germany, estimate for 2025, <a href="https://www.umweltbundesamt.de/themen/co2-emissionen-pro-kilowattstunde-strom-2025-nur">Umweltbundesamt</a>. Many AI servers are in other countries, so the real number can be different.</dd><dt>37 ct</dt><dd>Average price for 1 kWh in German homes in 2026, <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a>. The AI company pays another price.</dd><dt>15 Wh</dt><dd>One phone charge. Our own assumption.</dd></dl>
@@ -193,7 +211,7 @@ function draw() {
   $("wh").textContent = Math.round(sum); $("cmp").textContent = `That is about ${ph.toFixed(1)} phone charges. This is a rough estimate.`;
   $("ph").innerHTML = Array.from({length: Math.ceil(ph)}, (_, k) => `<i style="--f:${Math.min(1, ph - k) * 100}%"></i>`).join("");
   $("tw").textContent = Math.round(base.t) + " Wh"; $("iw").textContent = Math.round(base.i) + " Wh";
-  $("tb").style.width = (sum ? base.t / sum * 100 : 0) + "%"; $("ib").style.width = (sum ? base.i / sum * 100 : 0) + "%";
+  $("ring").style.setProperty("--a", (sum ? base.t / sum * 100 : 0) + "%"); $("ring").classList.toggle("zero", !sum);
   $("tip").textContent = sum === 0 ? "You don't use AI at the moment. Nothing to save here."
     : base.i >= base.t ? "Images are your biggest part. Make a sketch first and generate only the final one."
     : base.i > 0 && base.t < 3 * base.i ? "Text and images both count. Put small questions into one prompt."

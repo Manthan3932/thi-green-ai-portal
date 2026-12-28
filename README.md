@@ -5,7 +5,7 @@ Prototype for UXDM_VCUX, Module 3. An AI wrote the code from the prompts below.
 **Live website:** https://manthan3932.github.io/thi-green-ai-portal/
 
 - Design: open `index.html`
-- First design: open `design_v1.html`
+- Older designs: open `design_v1.html` and `design_v2.html`
 - Wireframe: open `wireframe.html`
 
 ## Screenshots
@@ -37,6 +37,7 @@ Prototype for UXDM_VCUX, Module 3. An AI wrote the code from the prompts below.
 3. **Fixes after clicking through:** the Missions page jumped down and hid its title.
 4. **New design:** the first one was too plain and not easy to understand. Now a campus picture shows the energy (1 lit window = 5 Wh) and every finished mission plants a tree. New: example weeks, “What if” switches, a tool that puts 3 questions into one prompt, and a small quiz.
 5. **Check with the task:** the portal also has to teach cost and environmental impact. CO₂, electricity cost, a year for the whole campus and tips for saving money were added.
+6. **Cleaner style:** blue title on every page, white cards with thin borders, simple buttons, and a ring for text and images. The look was inspired by the CampusGo prototype of a friend. The idea, the screens and the text are different.
 
 ## Prompts
 
@@ -45,6 +46,8 @@ Prototype for UXDM_VCUX, Module 3. An AI wrote the code from the prompts below.
 **Design:** Transform this wireframe into a high-fidelity interactive prototype. Keep the layout and the flow. Colors: blue #003A70, white, grey #F2F2F2, green for tips and yellow for points. Font: Inter or Roboto. WCAG AA contrast, buttons at least 48 pixels high, visible focus for the keyboard.
 
 **Redesign:** Redesign the whole website. It has to be more interactive and more meaningful, with a better UI. The user should directly see what happens. Keep the four screens and the THI blue.
+
+**Theme:** Use the same kind of theme as the CampusGo prototype of my friend: THI blue, white cards, simple buttons. Keep my own idea, my own screens and my own text.
 
 ## Numbers
 
