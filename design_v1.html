@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THI Green AI Portal</title>
+<style>
+/* Design tokens. Open index.html#home for the design, index.html?lofi#home for the wireframe. */
+:root{--main:#003A70;--on-main:#fff;--bg:#F2F2F2;--card:#fff;--text:#1c2733;--soft:#52606d;--good:#1E7B45;--good-bg:#E3F3E9;--accent:#F9B720;--line:#d5dbe1;--r:14px;--font:Inter,Roboto,"Segoe UI",Arial,sans-serif}
+.lofi{--main:#fff;--on-main:#222;--bg:#fff;--card:#fff;--text:#222;--soft:#555;--good:#222;--good-bg:#fff;--accent:#ddd;--line:#222;--r:3px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 var(--font)}
+header{background:var(--main);color:var(--on-main);padding:18px 20px;border-bottom:1px solid var(--line)}
+header small{opacity:.85}h1{font-size:22px;margin:2px 0 0}h2{font-size:17px;margin:0 0 6px}
+main{max-width:560px;margin:auto;padding:16px 16px 96px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.big{font-size:38px;font-weight:700;color:var(--main);line-height:1.1}.lofi .big{color:#222}
+p{margin:4px 0}.soft{color:var(--soft);font-size:14px}
+button,.btn{font:600 16px var(--font);min-height:48px;border-radius:var(--r);border:1px solid var(--main);background:var(--main);color:var(--on-main);width:100%;cursor:pointer}
+.lofi button{border-color:#222}
+button.sec{background:var(--card);color:var(--main)}.lofi button.sec{color:#222}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:flex;justify-content:space-between;font-weight:600;margin-top:12px}input[type=range]{width:100%;height:34px;accent-color:var(--main)}
+.lofi input[type=range]{accent-color:#555}
+.bar{height:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.bar i{display:block;height:100%;background:var(--good)}.lofi .bar i{background:#999}
+.tip{background:var(--good-bg);border-color:var(--good)}.tip h2{color:var(--good)}
+.mis{display:flex;gap:12px;align-items:center}.mis div{flex:1}.mis button{width:92px}
+.mis button[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}.lofi .mis button[aria-pressed=true]{background:#ddd;color:#222;border-color:#222}
+.pts{background:var(--accent);color:#1c2733;border-radius:20px;padding:3px 10px;font-weight:700;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center}
+nav a{flex:1;max-width:140px;text-align:center;padding:10px 4px 14px;color:var(--soft);text-decoration:none;font-size:14px;border-top:4px solid transparent}
+nav a[aria-current]{color:var(--main);font-weight:700;border-color:var(--main)}.lofi nav a[aria-current]{color:#222;border-color:#222}
+</style>
+</head>
+<body>
+<header><small>THI Green AI Portal</small><h1 id="title"></h1></header>
+<main>
+<section id="s-home">
+  <div class="card"><h2>How much energy does your AI use?</h2><p>Check your week in 1 minute. No login, nothing is saved on a server.</p><br><button data-go="check">Check my week</button></div>
+  <div class="card"><h2>Next mission</h2><p id="next"></p><br><button class="sec" data-go="missions">See all missions</button></div>
+  <div class="card tip"><h2>Good to know</h2><p>One AI image can need about 12 times more energy than one text prompt.</p><p class="soft">Rough estimate, see “Learn”.</p></div>
+</section>
+<section id="s-check">
+  <div class="card"><h2>What do you do with AI?</h2>
+    <label for="t">Text prompts per day <output id="to"></output></label><input id="t" type="range" min="0" max="100" value="20">
+    <label for="i">Images per week <output id="io"></output></label><input id="i" type="range" min="0" max="50" value="10">
+    <br><br><button data-go="result">Show my result</button></div>
+  <p class="soft">You don't have to be exact. A rough guess is enough.</p>
+</section>
+<section id="s-result">
+  <div class="card"><p>Your week</p><p class="big"><span id="wh"></span> Wh</p><p id="cmp"></p>
+    <br><p>Text <b id="tw"></b></p><div class="bar"><i id="tb"></i></div><p>Images <b id="iw"></b></p><div class="bar"><i id="ib"></i></div></div>
+  <div class="card tip"><h2>Your best tip</h2><p id="tip"></p></div>
+  <button data-go="missions">Start a mission</button><br><br><button class="sec" data-go="learn">How is this calculated?</button>
+</section>
+<section id="s-missions">
+  <div class="card"><h2>Your points: <span class="pts" id="pts"></span></h2><p class="soft">Points are for good habits, not for using AI more.</p></div>
+  <div id="list"></div>
+</section>
+<section id="s-learn">
+  <div class="card"><h2>How we calculate</h2><p>Text prompt: 0.24 Wh. Google, 2025, a typical (median) Gemini text prompt.</p><p>Image: 2.9 Wh. Luccioni et al., 2023, average of the tested open image models.</p><p>Phone charge: 15 Wh (our assumption).</p></div>
+  <div class="card tip"><h2>Be careful with the numbers</h2><p>They are rough. Every model is different, new models can be better, and long answers need more than short ones.</p></div>
+  <div class="card"><h2>Before you ask an AI</h2><p>1. Do I need AI for this?</p><p>2. Can I put my questions in one prompt?</p><p>3. Do I really need an image?</p><p>4. Did I check the answer?</p></div>
+</section>
+</main>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#check">Check</a><a href="#missions">Missions</a><a href="#learn">Learn</a></nav>
+<script>
+const TEXT_WH = 0.24, IMAGE_WH = 2.9, PHONE_WH = 15;
+const TITLES = {home:"Use AI, but smart", check:"Check my week", result:"Your result", missions:"Missions", learn:"Learn"};
+const MISSIONS = [["One good prompt","Put 3 small questions into one prompt.",20],["Day without AI images","Use a sketch or a free photo.",30],["Think first","Write down 3 own ideas before you ask AI.",20],["Fact check","Check one AI answer with a real source.",10]];
+const $ = id => document.getElementById(id);
+if (location.search.includes("lofi")) document.body.classList.add("lofi");
+let done = [];
+try { done = JSON.parse(localStorage.getItem("done")) || []; } catch (e) {}
+
+function calc() {
+  const text = $("t").value * 7 * TEXT_WH, img = $("i").value * IMAGE_WH, sum = text + img;
+  $("to").textContent = $("t").value; $("io").textContent = $("i").value;
+  $("wh").textContent = Math.round(sum);
+  $("cmp").textContent = "About " + (sum / PHONE_WH).toFixed(1) + " phone charges. This is a rough estimate.";
+  $("tw").textContent = Math.round(text) + " Wh"; $("iw").textContent = Math.round(img) + " Wh";
+  $("tb").style.width = (sum ? text / sum * 100 : 0) + "%"; $("ib").style.width = (sum ? img / sum * 100 : 0) + "%";
+  $("tip").textContent = sum === 0 ? "You don't use AI at the moment. Nothing to save here."
+    : img >= text ? "Images are your biggest part. Make a sketch first and generate only the final one."
+    : img > 0 && text < 3 * img ? "Text and images both count. Put small questions into one prompt."
+    : "Text is your biggest part. Put 3 small questions into one prompt.";
+}
+function missions() {
+  $("list").innerHTML = MISSIONS.map((m, k) => `<div class="card mis"><div><h2>${m[0]}</h2><p>${m[1]}</p><span class="pts">+${m[2]}</span></div><button data-m="${k}" aria-pressed="${done.includes(k)}" aria-label="${m[0]} done">${done.includes(k) ? "Done ✓" : "Do it"}</button></div>`).join("");
+  $("pts").textContent = MISSIONS.reduce((s, m, k) => s + (done.includes(k) ? m[2] : 0), 0);
+  const n = MISSIONS.find((m, k) => !done.includes(k));
+  $("next").textContent = n ? n[0] + ": " + n[1] : "All missions done. Great!";
+}
+function show() {
+  const id = TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (id === "result" ? "check" : id) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("title").textContent = TITLES[id]; scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) location.hash = b.dataset.go;
+  if (b.dataset.m) { const k = +b.dataset.m; done = done.includes(k) ? done.filter(x => x !== k) : [...done, k];
+    try { localStorage.setItem("done", JSON.stringify(done)); } catch (e) {} missions(); document.querySelector(`[data-m="${k}"]`).focus(); }
+});
+$("t").oninput = $("i").oninput = calc; addEventListener("hashchange", show);
+calc(); missions(); show();
+</script>
+</body>
+</html>
