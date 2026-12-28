@@ -38,6 +38,7 @@ Prototype for UXDM_VCUX, Module 3. An AI wrote the code from the prompts below.
 4. **New design:** the first one was too plain and not easy to understand. Now a campus picture shows the energy (1 lit window = 5 Wh) and every finished mission plants a tree. New: example weeks, “What if” switches, a tool that puts 3 questions into one prompt, and a small quiz.
 5. **Check with the task:** the portal also has to teach cost and environmental impact. CO₂, electricity cost, a year for the whole campus and tips for saving money were added.
 6. **Cleaner style:** blue title on every page, white cards with thin borders, simple buttons, and a ring for text and images.
+7. **A living campus:** the drawing is now based on the real THI buildings (glass bridge, concrete lecture hall, long glass building). The sky follows the time of day, stars and lights blink, and a bus and a plane pass by. The button "Day and night" plays 24 hours in 16 seconds. With "reduce motion" on the computer, nothing moves.
 
 ## Prompts
 
